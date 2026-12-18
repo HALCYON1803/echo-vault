@@ -23,3 +23,8 @@ themselves.
   height in hand, Echo layer and codex alike), tags sit on the card
   rim rather than across the artwork, and the codex pictures all 48
   cards at one size so the catalogue can be counted, not trusted.
+- The forecast strip prices the fork in one unit both ways:
+  Remember her best Echo and your Debt climbs, or let it stand and
+  she takes the memory move the intent panel names. The board, the
+  forecast and the ledger all read from the same live state, so a
+  number quoted in one place is the number everywhere.

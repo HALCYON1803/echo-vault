@@ -1429,6 +1429,244 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
 .tool{font-size:11.5px;letter-spacing:.08em;color:#43331a;padding:8px 3px;min-height:38px;border-width:2px}
 .mode-note{font-size:13.5px;line-height:1.5;color:#2c1f0a;font-weight:650}
 .choice .act span{font-size:13px}
+
+/* ===== final12: sidebar + codex, rewritten as one readable layer =====
+   Same numbers, same cream-on-dark hierarchy as final11, but every
+   rule stands on its own line so the column can be tuned panel by
+   panel. Order of reading: numbers, decision, law, intent, ledger.
+   The codex keeps 48 pictured cards; only its type grows. */
+.side{
+  gap:7px;
+  min-width:0;
+}
+.side .panel{
+  padding:9px 14px 10px;
+  border-width:2px;
+  min-width:0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.side *{
+  box-sizing:border-box;
+  min-width:0;
+}
+.side .panel:nth-child(4){
+  display:none;
+}
+.panel h2{
+  font-size:11px;
+  letter-spacing:.14em;
+  color:#6e4306;
+  font-weight:800;
+  margin:0 0 7px;
+  white-space:normal;
+}
+.turn-line{
+  font-size:23px;
+  font-weight:700;
+  line-height:1.12;
+  color:#1c1206;
+}
+.turn-line small{
+  display:block;
+  font-size:12.5px;
+  line-height:1.4;
+  color:#43331a;
+  font-weight:650;
+  margin-top:3px;
+}
+.turn-nums{
+  display:flex;
+  gap:8px;
+  margin:0 0 7px;
+}
+.turn-nums div{
+  flex:1;
+  background:#241a0c;
+  border-radius:9px;
+  padding:5px 0 6px;
+  text-align:center;
+}
+.turn-nums b{
+  display:block;
+  font-family:var(--serif);
+  font-size:22px;
+  line-height:1;
+  color:#ffe9b0;
+}
+.turn-nums span{
+  display:block;
+  font-size:9.5px;
+  letter-spacing:.26em;
+  color:#e8d5a8;
+  font-weight:800;
+  margin-top:3px;
+}
+.actions{
+  gap:8px;
+  margin-top:9px;
+}
+.act{
+  padding:9px 11px;
+  align-items:center;
+  border-width:2px;
+  gap:9px;
+}
+.act .glyph{
+  width:34px;
+  height:34px;
+  font-size:17px;
+  border-width:2px;
+}
+.act b{
+  font-size:15px;
+  letter-spacing:.12em;
+  color:#1c1206;
+}
+.act span{
+  font-size:12.5px;
+  line-height:1.38;
+  color:#43331a;
+  font-weight:600;
+}
+.act .price{
+  font-size:12px;
+  line-height:1.4;
+  color:#6e4306;
+  font-weight:800;
+  white-space:normal;
+  flex:0 0 58px;
+}
+.end-turn{
+  padding:11px;
+  font-size:14.5px;
+  letter-spacing:.12em;
+  font-weight:800;
+}
+.law-name{
+  font-size:23px;
+  font-weight:700;
+  color:#5c3604;
+  line-height:1.12;
+}
+.law-text{
+  font-size:14px;
+  line-height:1.45;
+  color:#2c1f0a;
+  font-weight:650;
+  margin-top:4px;
+}
+.law-text b{
+  color:#7a1f3d;
+}
+.law-next{
+  font-size:12px;
+  line-height:1.4;
+  color:#5a451c;
+  font-weight:700;
+  margin-top:6px;
+  border-top:1.5px dashed rgba(138,90,18,.55);
+  padding-top:6px;
+}
+.law-next b{
+  color:#7a1f3d;
+}
+.intent{
+  font-size:14px;
+  line-height:1.5;
+  color:#2c1f4a;
+  font-weight:600;
+}
+.intent b{
+  color:#7a1f3d;
+  font-weight:800;
+}
+.intent .feared{
+  display:block;
+  margin-top:3px;
+  font-size:12px;
+  color:#5a451c;
+  font-weight:700;
+}
+.ledger{
+  max-height:104px;
+}
+.log-line{
+  font-size:12.5px;
+  line-height:1.42;
+  color:#2c2416;
+  font-weight:600;
+  padding:5px 0 5px 15px;
+  border-bottom:1.5px solid rgba(138,90,18,.35);
+}
+.log-line::before{
+  left:1px;
+  top:14px;
+  width:7px;
+  height:7px;
+}
+.log-line.big{
+  font-size:14.5px;
+  color:#1c1206;
+  font-weight:700;
+}
+.log-line .math{
+  color:#6e4306;
+  font-weight:800;
+}
+.toolbar{
+  gap:7px;
+}
+.tool{
+  font-size:11.5px;
+  letter-spacing:.08em;
+  color:#43331a;
+  padding:8px 3px;
+  min-height:38px;
+  border-width:2px;
+}
+.mode-note{
+  font-size:13.5px;
+  line-height:1.5;
+  color:#2c1f0a;
+  font-weight:650;
+}
+.choice .act span{
+  font-size:13px;
+}
+/* Codex at thumbnail width: names and echo lines stay legible when
+   the whole sheet is scaled to 768, so type — not art — grows. */
+.sheet .card h3{
+  font-size:12px;
+  letter-spacing:.01em;
+}
+.sheet .card .codex-text{
+  font-size:11.6px;
+  line-height:1.24;
+}
+.sheet .card .echo-line{
+  font-size:11px;
+  line-height:1.22;
+}
+.codex-intro{
+  font-size:12px!important;
+  line-height:1.45;
+}
+@media (max-width:900px){
+  .codex-grid{
+    grid-template-columns:repeat(6,1fr);
+    gap:6px;
+  }
+  .sheet .card{
+    height:168px;
+  }
+  .sheet .card .art{
+    height:94px;
+  }
+  .sheet .card .body{
+    height:74px;
+  }
+}
 </style>
 </head>
 <body>
@@ -3700,51 +3938,120 @@ const canRemember = y => !y.memoryUsed && !y.silenced &&
   (y.focus >= 1 || law().id === "market") && P("foe").echoes.length > 0;
 const cadenceCard = (y, card) => !y.cadenceUsed && y.echoes.length &&
   CARD[y.echoes[y.echoes.length-1].id].suit === card.suit;
-function cardHTML(card, opts){
-  const tag = opts.button ? "button" : "div";
-  return "<" + tag + ' class="card' + (opts.unaffordable ? " unaffordable" : "") + (opts.cadence ? " cadence" : "") + '" style="--suit:' + SUIT_COLOR[card.suit] + '"' +
-    (opts.button ? ' type="button" data-play="' + opts.uid + '"' + (opts.disabled ? " disabled" : "") +
-      ' aria-label="Play ' + card.name + ', cost ' + card.cost + '"' : "") + ">" +
-    '<span class="cost">' + card.cost + '</span><span class="suit-tag">' + card.suit + "</span>" +
-    '<div class="art"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet"><use href="#art-' + card.art + '"/></svg></div>' +
-    '<div class="body"><h3>' + card.name + "</h3>" +
-    "<p" + (opts.codex ? ' class="codex-text"' : "") + ">" + (opts.codex && CODEX_SHORT[card.id] ? CODEX_SHORT[card.id][0] : SHORT[card.id] ? SHORT[card.id][0] : card.text) + "</p>" +
-    (opts.codex ? "" :
-      '<div class="meta-row"><span class="trait-chip">' + (card.trait ? "◇ " + card.trait : "◇ Plain") + "</span>" +
-      (opts.cadence ? '<span class="cadence-tag">♪ CADENCE +1</span>' : '<span class="cadence-off">♪ no cadence</span>') + "</div>") +
-    '<div class="echo-line"><span><b>' + (opts.codex ? "↻" : "ECHO") + '</b> &nbsp;' + (opts.codex && CODEX_SHORT[card.id] ? CODEX_SHORT[card.id][1] : SHORT[card.id] ? SHORT[card.id][1] : card.echo) + "</span>" +
-    (opts.key ? '<kbd class="key-hint">' + opts.key + "</kbd>" : "") + "</div></div>" +
-    "</" + tag + ">";
+/* One card, three homes: hand (a button), codex (a pictured entry),
+   and every preview that borrows the face. The short text tables are
+   the only wording source, so hand, codex and telegraph can never
+   quote different numbers for the same card. */
+function shortText(card, slot, codex){
+  const table = codex && CODEX_SHORT[card.id] ? CODEX_SHORT : SHORT;
+  if (table[card.id]) return table[card.id][slot];
+  return slot === 0 ? card.text : card.echo;
 }
+function cardArt(card){
+  return `<div class="art"><svg viewBox="0 0 160 90" ` +
+    `preserveAspectRatio="xMidYMid meet">` +
+    `<use href="#art-${card.art}"/></svg></div>`;
+}
+function cardHTML(card, opts){
+  const tagName = opts.button ? "button" : "div";
+  const classes = ["card"];
+  if (opts.unaffordable) classes.push("unaffordable");
+  if (opts.cadence) classes.push("cadence");
+  const attrs = [`class="${classes.join(" ")}"`,
+                 `style="--suit:${SUIT_COLOR[card.suit]}"`];
+  if (opts.button){
+    attrs.push(`type="button"`, `data-play="${opts.uid}"`);
+    if (opts.disabled) attrs.push("disabled");
+    attrs.push(`aria-label="Play ${card.name}, cost ${card.cost}"`);
+  }
+  const traitChip = card.trait ? `◇ ${card.trait}` : "◇ Plain";
+  const cadenceChip = opts.cadence
+    ? `<span class="cadence-tag">♪ CADENCE +1</span>`
+    : `<span class="cadence-off">♪ no cadence</span>`;
+  const metaRow = opts.codex ? "" :
+    `<div class="meta-row">` +
+    `<span class="trait-chip">${traitChip}</span>${cadenceChip}</div>`;
+  const echoMark = opts.codex ? "↻" : "ECHO";
+  const keyHint = opts.key
+    ? `<kbd class="key-hint">${opts.key}</kbd>` : "";
+  const bodyClass = opts.codex ? ` class="codex-text"` : "";
+  return `<${tagName} ${attrs.join(" ")}>` +
+    `<span class="cost">${card.cost}</span>` +
+    `<span class="suit-tag">${card.suit}</span>` +
+    cardArt(card) +
+    `<div class="body"><h3>${card.name}</h3>` +
+    `<p${bodyClass}>${shortText(card, 0, opts.codex)}</p>` +
+    metaRow +
+    `<div class="echo-line"><span><b>${echoMark}</b> &nbsp;` +
+    `${shortText(card, 1, opts.codex)}</span>${keyHint}</div>` +
+    `</div></${tagName}>`;
+}
+/* An Echo on the layer: same face as the card it was, thinned by
+   age. When a memory move is armed the ghost itself becomes the
+   button and carries its price, so the cost is read on the target,
+   never in a panel elsewhere. */
 function echoHTML(echo){
-  const card = CARD[echo.id], tier = tierOf(echo), me = P("you");
-  const targetable = G.turn === "you" && !G.busy && !G.pending &&
-    ((G.mode === "remember" && echo.owner === "foe") || G.mode === "forget");
-  const chosen = G.pending && G.pending.uid === echo.uid;
-  const dim = (G.mode && !targetable && !G.pending) || (G.pending && !chosen);
-  const pips = Array.from({length: echo.maxIntegrity},
-    (_,i) => '<i class="' + (i < echo.integrity ? "" : "gone") + '"></i>').join("");
-  const price = G.mode === "remember" ? rememberPrice(me, echo) : G.mode === "forget" ? forgetPrice(me, echo) : "";
-  const tag = targetable ? "button" : "div";
-  return "<" + tag + ' class="echo' + (echo.owner === "foe" ? " foe-echo" : "") +
-    (tier === "deep" ? " deep-e" : tier === "ancient" ? " ancient-e" : "") +
-    (targetable ? " targetable" : "") + (dim ? " dim" : "") + (chosen ? " chosen-echo" : "") + (G.bornUid === echo.uid ? " born" : "") +
-    (isLinked(echo) ? " linked" : "") + (G.threatUid === echo.uid ? " threatened" : "") +
-    '" style="--suit:' + SUIT_COLOR[card.suit] + '"' +
-    (targetable ? ' type="button" data-echo="' + echo.uid + '" aria-label="' + G.mode + " " + card.name + '"' : "") +
-    ' title="' + card.name + " — " + card.echo + '">' +
-     '<div class="art"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet"><use href="#art-' + card.art + '"/></svg></div>' +
-    '<div class="body"><h4>' + card.name + '</h4><p class="fx">' + (SHORT[card.id] ? SHORT[card.id][1] : card.echo) + "</p>" +
-    '<div class="status-row">' +
-      (targetable && price ? '<span class="price-tag" title="' + price + '">' +
-          price.split(" · ")[0] + (price.includes("OVERLOAD") ? " · ⚠ OVERLOAD" : "") + "</span>"
-        : (isLinked(echo) ? '<span class="link-tag">♪ RESONATING</span>' : '<span class="status-off">♪ solo</span>') +
-          (G.threatUid === echo.uid ? '<span class="threat-tag" title="Keeper target">◆ TARGET</span>' : "")) + "</div>" +
-    '<div class="meta"><span class="age ' + tier + '">' + TIER_LABEL[tier] + " " + echo.age + "</span>" +
-    (card.trait ? '<span class="trait-tag">' + card.trait + "</span>" : "") +
-    '<span class="pips" title="Integrity">' + pips + "</span></div>" +
-
-    "</div></" + tag + ">";
+  const card = CARD[echo.id];
+  const tier = tierOf(echo);
+  const me = P("you");
+  const armed = G.turn === "you" && !G.busy && !G.pending;
+  const targetable = armed &&
+    ((G.mode === "remember" && echo.owner === "foe") ||
+     G.mode === "forget");
+  const chosen = Boolean(G.pending && G.pending.uid === echo.uid);
+  const dimmed = (G.mode && !targetable && !G.pending) ||
+                 (G.pending && !chosen);
+  const linked = isLinked(echo);
+  const threatened = G.threatUid === echo.uid;
+  const classes = ["echo"];
+  if (echo.owner === "foe") classes.push("foe-echo");
+  if (tier === "deep") classes.push("deep-e");
+  if (tier === "ancient") classes.push("ancient-e");
+  if (targetable) classes.push("targetable");
+  if (dimmed) classes.push("dim");
+  if (chosen) classes.push("chosen-echo");
+  if (G.bornUid === echo.uid) classes.push("born");
+  if (linked) classes.push("linked");
+  if (threatened) classes.push("threatened");
+  const pips = Array.from({length: echo.maxIntegrity}, (_, i) =>
+    `<i class="${i < echo.integrity ? "" : "gone"}"></i>`).join("");
+  let price = "";
+  if (G.mode === "remember") price = rememberPrice(me, echo);
+  if (G.mode === "forget") price = forgetPrice(me, echo);
+  let status;
+  if (targetable && price){
+    const head = price.split(" · ")[0];
+    const warn = price.includes("OVERLOAD") ? " · ⚠ OVERLOAD" : "";
+    status = `<span class="price-tag" title="${price}">` +
+             `${head}${warn}</span>`;
+  } else {
+    status = linked
+      ? `<span class="link-tag">♪ RESONATING</span>`
+      : `<span class="status-off">♪ solo</span>`;
+    if (threatened)
+      status += `<span class="threat-tag" title="Keeper target">` +
+                `◆ TARGET</span>`;
+  }
+  const tagName = targetable ? "button" : "div";
+  const attrs = [`class="${classes.join(" ")}"`,
+                 `style="--suit:${SUIT_COLOR[card.suit]}"`];
+  if (targetable){
+    attrs.push(`type="button"`, `data-echo="${echo.uid}"`,
+               `aria-label="${G.mode} ${card.name}"`);
+  }
+  attrs.push(`title="${card.name} — ${card.echo}"`);
+  const traitTag = card.trait
+    ? `<span class="trait-tag">${card.trait}</span>` : "";
+  return `<${tagName} ${attrs.join(" ")}>` +
+    cardArt(card) +
+    `<div class="body"><h4>${card.name}</h4>` +
+    `<p class="fx">${shortText(card, 1, false)}</p>` +
+    `<div class="status-row">${status}</div>` +
+    `<div class="meta">` +
+    `<span class="age ${tier}">${TIER_LABEL[tier]} ${echo.age}</span>` +
+    traitTag +
+    `<span class="pips" title="Integrity">${pips}</span></div>` +
+    `</div></${tagName}>`;
 }
 
 /* Rival telegraph, in the scene: the card the keeper is about to play,
@@ -3827,140 +4134,287 @@ function duelistHTML(p){
 }
 /* The strategic read: what the table is threatening, in plain words */
 function readingHTML(){
-  // The table read, as a priority list: the first three live threats win.
-  // Each rule is [condition, sentence]; numbers come straight from state,
-  // so the read can never disagree with the board it describes.
-  const y = P("you"), f = P("foe");
-  const all = [...y.echoes, ...f.echoes];
-  const ancient = all.filter(e => tierOf(e) === "ancient").length;
-  const bait = f.echoes.filter(e => CARD[e.id].trait === "Trapped")
-    .map(e => "<b>" + CARD[e.id].name + "</b>").join(", ");
-  const pairs = linkedPairs();
-  const rules = [
-    [f.clarity <= 4,
-      "Keeper at <b>" + f.clarity + " Clarity</b> — the mind kill is closer."],
-    [f.clarity > 4 && f.life - f.ward <= 7,
-      "Keeper at <b>" + f.life + " Life</b> — one remembered blade may end it."],
-    [y.debt === 2,
-      "<span class='warn'>2 Debt.</span> One more Remember Overloads you."],
-    [f.debt >= 1,
-      "Keeper carries <b>" + f.debt + " Debt</b> — Debt Collector hits " +
-        (2 + 2 * f.debt) + "."],
-    [bait.length > 0,
-      "<span class='warn'>Bait:</span> " + bait + " costs Clarity to remember."],
-    [ancient > 0,
-      "<b>" + ancient + " Ancient</b> on the table — strong, and they wound."],
-    [y.echoes.length >= ECHO_CAP,
-      "<span class='warn'>Layer full.</span> Next card pushes <b>" +
-        CARD[y.echoes[0].id].name + "</b> out."],
-    [f.echoes.length >= 3,
-      "Their past is crowded (<b>" + f.echoes.length + " Echoes</b>)."],
-    [pairs > 0,
-      "<b>" + pairs + " resonating</b> — gold Echoes pulse their suit."],
-    [!!y.silenced,
-      "<span class='warn'>Silenced</span> — no Remembering this turn."],
+  /* The table read as a priority ladder. Threats are tested in the
+     order a duelist should fear them — a kill already in reach,
+     then Debt about to break, then bait, then the slow pressure
+     of age and crowding — and only the first three live lines are
+     shown. Every number is read from state at render time, so the
+     sentence cannot drift from the board underneath it. */
+  const you = P("you");
+  const foe = P("foe");
+  const layer = [...you.echoes, ...foe.echoes];
+  const ancientCount =
+    layer.filter(e => tierOf(e) === "ancient").length;
+  const baitNames = foe.echoes
+    .filter(e => CARD[e.id].trait === "Trapped")
+    .map(e => `<b>${CARD[e.id].name}</b>`)
+    .join(", ");
+  const pairCount = linkedPairs();
+  const threats = [];
+  const note = (live, sentence) => { if (live) threats.push(sentence); };
+  note(foe.clarity <= 4,
+    `Keeper at <b>${foe.clarity} Clarity</b> — the mind kill is closer.`);
+  note(foe.clarity > 4 && foe.life - foe.ward <= 7,
+    `Keeper at <b>${foe.life} Life</b> — one remembered blade may end it.`);
+  note(you.debt === 2,
+    `<span class='warn'>2 Debt.</span> One more Remember Overloads you.`);
+  note(foe.debt >= 1,
+    `Keeper carries <b>${foe.debt} Debt</b> — Debt Collector hits ` +
+    `${2 + 2 * foe.debt}.`);
+  note(baitNames.length > 0,
+    `<span class='warn'>Bait:</span> ${baitNames} costs Clarity ` +
+    `to remember.`);
+  note(ancientCount > 0,
+    `<b>${ancientCount} Ancient</b> on the table — strong, and ` +
+    `they wound.`);
+  const oldest = you.echoes[0];
+  note(you.echoes.length >= ECHO_CAP && Boolean(oldest),
+    `<span class='warn'>Layer full.</span> Next card pushes ` +
+    `<b>${oldest ? CARD[oldest.id].name : ""}</b> out.`);
+  note(foe.echoes.length >= 3,
+    `Their past is crowded (<b>${foe.echoes.length} Echoes</b>).`);
+  note(pairCount > 0,
+    `<b>${pairCount} resonating</b> — gold Echoes pulse their suit.`);
+  note(Boolean(you.silenced),
+    `<span class='warn'>Silenced</span> — no Remembering this turn.`);
+  if (!threats.length)
+    threats.push("The layer is young. Play the Echo you can live with.");
+  return threats.slice(0, 3)
+    .map(s => `<p style='margin:0 0 8px'>${s}</p>`)
+    .join("");
+}
+/* Sidebar head. Three numbers a thumbnail can read — round, Focus,
+   Debt — then exactly one decision at a time: the fork when an Echo
+   is chosen, the two memory moves otherwise. A disabled move always
+   says why, in the same breath as its name. */
+function turnNumbers(you){
+  const cells = [
+    [G.round, "ROUND"],
+    [you.focus, "FOCUS"],
+    [`${you.debt}/3`, "DEBT"],
   ];
-  const live = rules.filter(r => r[0]).map(r => r[1]);
-  if (!live.length)
-    live.push("The layer is young. Play the Echo you can live with.");
-  return live.slice(0, 3)
-    .map(s => "<p style='margin:0 0 8px'>" + s + "</p>").join("");
+  const inner = cells
+    .map(([value, label]) =>
+      `<div><b>${value}</b><span>${label}</span></div>`)
+    .join("");
+  return `<div class='turn-nums'>${inner}</div>`;
+}
+function actionButton(kind, attrs, glyph, title, body, price){
+  const priceHtml = price
+    ? `<span class='price'>${price}</span>` : "";
+  return `<button class='act ${kind}' ${attrs} type='button'>` +
+    `<span class='glyph'>${glyph}</span>` +
+    `<span><b>${title}</b><span>${body}</span></span>` +
+    `${priceHtml}</button>`;
+}
+function forkHTML(you, head){
+  const echo = G.pending;
+  const card = CARD[echo.id];
+  const anchored = card.trait === "Anchored";
+  const layerFull = you.echoes.length >= ECHO_CAP;
+  const stealBody = anchored
+    ? "Anchored — cannot be taken."
+    : layerFull
+      ? `Your layer is full (${ECHO_CAP}).`
+      : "No effect now. It becomes your Echo.";
+  const stealAttrs = "data-choice='steal'" +
+    (anchored || layerFull ? " disabled" : "");
+  return head +
+    `<div class='turn-line'>Remember ${card.name}?` +
+    `<small>${rememberPrice(you, echo)}</small></div>` +
+    `<div class='actions choice'>` +
+    actionButton("remember", "data-choice='replay'", "↻", "REPLAY IT",
+      `${card.echo} It stays theirs, and thins.`, "") +
+    actionButton("remember", stealAttrs, "⇄", "STEAL IT",
+      stealBody, "") +
+    `<button class='tool' data-choice='cancel' type='button'>` +
+    `Let it go · Esc</button></div>`;
 }
 function actionsHTML(){
-  // Sidebar head: three big numbers first (round, Focus, Debt), then
-  // exactly one decision. No paragraph ever competes with the buttons.
-  const y = P("you"), f = P("foe");
-  const nums = "<div class='turn-nums'>" +
-    [[G.round, "ROUND"], [y.focus, "FOCUS"], [y.debt + "/3", "DEBT"]]
-      .map(([v, k]) => "<div><b>" + v + "</b><span>" + k + "</span></div>")
-      .join("") + "</div>";
-  const act = (cls, attrs, glyph, title, body, price) =>
-    "<button class='act " + cls + "' " + attrs + " type='button'>" +
-    "<span class='glyph'>" + glyph + "</span><span><b>" + title +
-    "</b><span>" + body + "</span></span>" +
-    (price ? "<span class='price'>" + price + "</span>" : "") + "</button>";
-  if (G.over) return nums + "<div class='turn-line'>It is decided.</div>";
+  const you = P("you");
+  const foe = P("foe");
+  const head = turnNumbers(you);
+  if (G.over)
+    return head + `<div class='turn-line'>It is decided.</div>`;
   if (G.turn !== "you" || G.busy)
-    return nums + "<div class='turn-line'>" + f.name +
-      " is reading your past…</div>";
-  let h = nums;
-  if (G.pending){
-    const e = G.pending, card = CARD[e.id];
-    const anchored = card.trait === "Anchored";
-    const full = y.echoes.length >= ECHO_CAP;
-    return h + "<div class='turn-line'>Remember " + card.name + "?<small>" +
-      rememberPrice(y, e) + "</small></div><div class='actions choice'>" +
-      act("remember", "data-choice='replay'", "↻", "REPLAY IT",
-        card.echo + " It stays theirs, and thins.", "") +
-      act("remember",
-        "data-choice='steal'" + (anchored || full ? " disabled" : ""),
-        "⇄", "STEAL IT",
-        anchored ? "Anchored — cannot be taken."
-          : full ? "Your layer is full (" + ECHO_CAP + ")."
-          : "No effect now. It becomes your Echo.", "") +
-      "<button class='tool' data-choice='cancel' type='button'>" +
-      "Let it go · Esc</button></div>";
-  }
-  const used = y.memoryUsed;
-  h += "<div class='turn-line'>Your move.</div>";
+    return head + `<div class='turn-line'>${foe.name} ` +
+      `is reading your past…</div>`;
+  if (G.pending) return forkHTML(you, head);
+  let html = head + `<div class='turn-line'>Your move.</div>`;
   if (G.mulligan)
-    h += "<div class='mode-note' style='margin-top:10px'>Opening hand — " +
-      "<button data-mulligan='1' type='button'><b>redraw all five</b>" +
-      "</button> once.</div>";
-  if (G.mode)
-    h += "<div class='mode-note' style='margin-top:10px'>" +
-      (G.mode === "remember"
-        ? "Choose one of <b>their</b> Echoes."
-        : "Choose <b>any</b> Echo to erase.") +
-      " <button data-mode='cancel' type='button'>Cancel</button></div>";
-  const rememberWhy = used ? "Already used this turn."
-    : y.silenced ? "Silenced this turn."
-    : !f.echoes.length ? "No keeper Echoes yet."
+    html += `<div class='mode-note' style='margin-top:10px'>` +
+      `Opening hand — <button data-mulligan='1' type='button'>` +
+      `<b>redraw all five</b></button> once.</div>`;
+  if (G.mode){
+    const prompt = G.mode === "remember"
+      ? "Choose one of <b>their</b> Echoes."
+      : "Choose <b>any</b> Echo to erase.";
+    html += `<div class='mode-note' style='margin-top:10px'>` +
+      `${prompt} <button data-mode='cancel' type='button'>` +
+      `Cancel</button></div>`;
+  }
+  const spent = you.memoryUsed;
+  const rememberWhy = spent ? "Already used this turn."
+    : you.silenced ? "Silenced this turn."
+    : !foe.echoes.length ? "No keeper Echoes yet."
     : "Replay or steal their Echo.";
-  const forgetWhy = used ? "Already used this turn."
+  const forgetWhy = spent ? "Already used this turn."
     : !totalEchoes() ? "Nothing to erase yet."
     : "Erase any Echo.";
-  h += "<div class='actions'>" +
-    act("remember" + (G.mode === "remember" ? " armed" : ""),
-      "data-mode='remember'" + (!canRemember(y) ? " disabled" : ""),
-      "◈", "REMEMBER", rememberWhy,
-      (law().id === "market" ? "0 Focus" : "1 Focus") + "<br>+1 Debt") +
-    act("forget" + (G.mode === "forget" ? " armed" : ""),
-      "data-mode='forget'" + (used || !totalEchoes() ? " disabled" : ""),
-      "✕", "FORGET", forgetWhy, "free") +
-    "<button class='btn primary end-turn' id='btn-end' type='button'>" +
-    "End Turn · E</button></div>";
-  return h;
+  const rememberPriceLabel =
+    (law().id === "market" ? "0 Focus" : "1 Focus") + "<br>+1 Debt";
+  const rememberAttrs = "data-mode='remember'" +
+    (canRemember(you) ? "" : " disabled");
+  const forgetAttrs = "data-mode='forget'" +
+    (spent || !totalEchoes() ? " disabled" : "");
+  html += `<div class='actions'>` +
+    actionButton(
+      "remember" + (G.mode === "remember" ? " armed" : ""),
+      rememberAttrs, "◈", "REMEMBER", rememberWhy,
+      rememberPriceLabel) +
+    actionButton(
+      "forget" + (G.mode === "forget" ? " armed" : ""),
+      forgetAttrs, "✕", "FORGET", forgetWhy, "free") +
+    `<button class='btn primary end-turn' id='btn-end' ` +
+    `type='button'>End Turn · E</button></div>`;
+  return html;
 }
 /* The telegraph: the keeper's best memory move against the live board,
    recomputed every render — change the board and the intent changes. */
 function intentHTML(){
-  // One verb, one target, one warning — the keeper's plan in a breath.
-  // Recomputed from the live board on every render, so touching the
-  // past yourself rewrites what she intends to do with it.
-  const y = P("you"), f = P("foe");
+  /* One verb, one target, one warning: the keeper's plan in a
+     breath. The plan is recomputed from the live board on every
+     render, so touching the past yourself rewrites what she
+     intends to do with it — a telegraph, never a promise. */
+  const you = P("you");
+  const foe = P("foe");
   if (G.over) return "The record is closed.";
-  if (f.silenceNext)
+  if (foe.silenceNext)
     return "Silenced next turn — she fights with her own hand.";
-  const plan = AI.bestMemoryAction(f, y);
-  const name = e => "<b>" + CARD[e.id].name + "</b>";
+  const bold = echo => `<b>${CARD[echo.id].name}</b>`;
+  const plan = AI.bestMemoryAction(foe, you);
   let line;
-  if (!plan) line = "No memory worth her Debt — yet.";
-  else if (plan.kind === "steal") line = "Will <b>STEAL</b> your " + name(plan.echo) + ".";
-  else if (plan.kind === "replay") line = "Will <b>REPLAY</b> your " + name(plan.echo) + ".";
-  else if (plan.echo.owner === "you")
-    line = "Will <b>FORGET</b> your " + name(plan.echo) +
-      (tierOf(plan.echo) === "ancient" ? " (backlash paid)" : "") +
-      " — use it or lose it.";
-  else line = "Will forget her own " + name(plan.echo) + " (pay Debt).";
-  const feared = y.echoes
-    .map(e => ({ e, score: AI.threat(e, f, y) }))
+  if (!plan){
+    line = "No memory worth her Debt — yet.";
+  } else if (plan.kind === "steal"){
+    line = `Will <b>STEAL</b> your ${bold(plan.echo)}.`;
+  } else if (plan.kind === "replay"){
+    line = `Will <b>REPLAY</b> your ${bold(plan.echo)}.`;
+  } else if (plan.echo.owner === "you"){
+    const backlash = tierOf(plan.echo) === "ancient"
+      ? " (backlash paid)" : "";
+    line = `Will <b>FORGET</b> your ${bold(plan.echo)}${backlash}` +
+      ` — use it or lose it.`;
+  } else {
+    line = `Will forget her own ${bold(plan.echo)} (pay Debt).`;
+  }
+  const feared = you.echoes
+    .map(echo => ({echo, score: AI.threat(echo, foe, you)}))
     .sort((a, b) => b.score - a.score)[0];
-  if (feared && feared.score > 5)
-    line += "<span class='feared'>Most feared: " + name(feared.e) + " · " +
-      TIER_LABEL[tierOf(feared.e)] +
-      (isLinked(feared.e) ? " · resonating" : "") + "</span>";
+  if (feared && feared.score > 5){
+    const resonance = isLinked(feared.echo) ? " · resonating" : "";
+    line += `<span class='feared'>Most feared: ${bold(feared.echo)}` +
+      ` · ${TIER_LABEL[tierOf(feared.echo)]}${resonance}</span>`;
+  }
   return line;
+}
+/* Forecast strip: the fork in one line, both branches priced in
+   the same unit. Branch A is what Remembering her best Echo costs
+   you in Debt; branch B is what she does to the layer if you let
+   it stand. The strip hides itself when there is nothing to fork. */
+function renderForecast(you, foe){
+  const strip = $("forecast");
+  if (!strip) return;
+  const best = [...foe.echoes]
+    .sort((a, b) => AI.score(b.id, you, foe, "echo") -
+                    AI.score(a.id, you, foe, "echo"))[0];
+  if (!best || G.over){
+    strip.innerHTML = "";
+    strip.style.display = "none";
+    return;
+  }
+  const plan = AI.bestMemoryAction(foe, you);
+  const verbs = {forget: "FORGETS", steal: "STEALS", replay: "REPLAYS"};
+  const debtAfter = you.debt + 1;
+  const overload = debtAfter >= DEBT_LIMIT ? " <b>OVERLOAD</b>" : "";
+  const branchA =
+    `<span class='fc-a'>A · REMEMBER <b>${CARD[best.id].name}</b>` +
+    ` — Debt ${you.debt} → ${debtAfter}${overload}</span>`;
+  const branchB = plan
+    ? `she <b>${verbs[plan.kind]}</b> ` +
+      `${plan.echo.owner === "you" ? "your" : "her"} ` +
+      `<b>${CARD[plan.echo.id].name}</b>`
+    : "she keeps her past";
+  strip.innerHTML = branchA +
+    `<span class='fc-b'>B · LET IT STAND — ${branchB}</span>`;
+  strip.style.display = "";
+}
+/* The hand: a card is live only on your turn and only when Focus
+   covers it; it glows gold when its suit continues the cadence of
+   your newest Echo. Number keys ride on the echo line. */
+function renderHand(you, myTurn){
+  if (!you.hand.length)
+    return `<p style='color:var(--muted);font-family:var(--serif);` +
+      `font-style:italic'>Empty hands. The Echoes fight for you.</p>`;
+  return you.hand.map((held, index) => {
+    const card = CARD[held.id];
+    const affordable = card.cost <= you.focus;
+    return cardHTML(card, {
+      button: true,
+      uid: held.uid,
+      key: index + 1,
+      unaffordable: !affordable,
+      cadence: myTurn && cadenceCard(you, card),
+      disabled: !myTurn || !affordable,
+    });
+  }).join("");
+}
+/* Narrow screens get the same three decisions under the hand, so
+   the memory fork is never buried below the fold. */
+function renderQuickActions(you, myTurn){
+  if (!myTurn) return "";
+  const buttons = [
+    ["btn", "data-mode='remember'", !canRemember(you), "◈ Remember"],
+    ["btn violet", "data-mode='forget'",
+      you.memoryUsed || !totalEchoes(), "✕ Forget"],
+    ["btn primary", "data-end='1'", false, "End Turn"],
+  ];
+  return buttons.map(([cls, attrs, off, label]) =>
+    `<button class='${cls}' ${attrs} type='button'` +
+    `${off ? " disabled" : ""}>${label}</button>`).join("");
+}
+/* Sidebar data, top to bottom: law, intent, ledger. Each panel is
+   a name, one sentence, and nothing else — the board itself
+   carries the detail, the column carries the decision. */
+function renderSidebarPanels(you, foe){
+  const upcoming = G.laws[(G.lawIndex + 1) % G.laws.length];
+  const lawFrom = G.lawIndex * 3 + 1;
+  $("panel-law").innerHTML =
+    `<h2>Shelf Law · rounds ${lawFrom}–${lawFrom + 2}</h2>` +
+    `<div class='law-name'>${law().name}</div>` +
+    `<div class='law-text'>${law().text}</div>` +
+    `<div class='law-next'>Next: <b>${upcoming.name}</b> · Keeper: ` +
+    `<b>${KEEPERS[G.keeper].passiveName}</b></div>`;
+  $("intent-h").textContent = "Keeper intent";
+  $("intent").innerHTML = intentHTML();
+  /* The same plan, spoken in-scene over her own hand. */
+  const plan = G.over ? null : AI.bestMemoryAction(foe, you);
+  const target = plan ? CARD[plan.echo.id].name : "";
+  $("intent-bubble").innerHTML =
+    G.over ? "“The record is closed.”"
+    : !plan ? "“Play something worth remembering.”"
+    : plan.kind === "steal"
+      ? `“Your <b>${target}</b> — I will take it.”`
+    : plan.kind === "replay"
+      ? `“Your <b>${target}</b> — I will speak it again.”`
+    : plan.echo.owner === "you"
+      ? `“Your <b>${target}</b> comes off the record.”`
+      : "“Some of my own past has to go.”";
+  /* Ledger: only the latest two traced numbers stay on screen. */
+  $("ledger").innerHTML = G.log.slice(0, 2)
+    .map(entry =>
+      `<div class='log-line ${entry.kind}'>${entry.html}</div>`)
+    .join("");
 }
 function render(){
   if (!G) return;
@@ -3982,95 +4436,14 @@ function render(){
   $("divider-text").textContent = "· echo layer · " + totalEchoes() + " memories · Fresh " +
     tierCount("fresh") + " → Deep " + tierCount("deep") + " → Ancient " + tierCount("ancient") +
     " · " + linkedPairs() + " resonating pairs ·";
-  /* Forecast strip: the fork in one line, both branches priced.
-     A is what Remembering her best Echo costs you in Debt; B is what
-     she does to the layer if you let it stand. Same unit both sides. */
-  const fc = $("forecast");
-  if (fc){
-    const best = [...f.echoes]
-      .sort((a, b) => AI.score(b.id, y, f, "echo") -
-                      AI.score(a.id, y, f, "echo"))[0];
-    const plan = G.over ? null : AI.bestMemoryAction(f, y);
-    const verb = { forget: "FORGETS", steal: "STEALS", replay: "REPLAYS" };
-    let html = "";
-    if (best && !G.over){
-      const after = y.debt + 1;
-      html =
-        "<span class='fc-a'>A · REMEMBER <b>" + CARD[best.id].name +
-        "</b> — Debt " + y.debt + " → " + after +
-        (after >= DEBT_LIMIT ? " <b>OVERLOAD</b>" : "") + "</span>" +
-        "<span class='fc-b'>B · LET IT STAND — " +
-        (plan
-          ? "she <b>" + verb[plan.kind] + "</b> " +
-            (plan.echo.owner === "you" ? "your " : "her ") +
-            "<b>" + CARD[plan.echo.id].name + "</b>"
-          : "she keeps her past") +
-        "</span>";
-    }
-    fc.innerHTML = html;
-    fc.style.display = html ? "" : "none";
-  }
-  // Hand: a card is live only on your turn, only if Focus covers it,
-  // and it glows when its suit continues the cadence of the layer.
+  renderForecast(y, f);
   const myTurn = G.turn === "you" && !G.busy && !G.over && !G.pending;
-  $("you-hand").innerHTML = y.hand.length
-    ? y.hand.map((held, i) => {
-        const card = CARD[held.id];
-        const afford = card.cost <= y.focus;
-        return cardHTML(card, {
-          button: true,
-          uid: held.uid,
-          key: i + 1,
-          unaffordable: !afford,
-          cadence: myTurn && cadenceCard(y, card),
-          disabled: !myTurn || !afford,
-        });
-      }).join("")
-    : "<p style='color:var(--muted);font-family:var(--serif);" +
-      "font-style:italic'>Empty hands. The Echoes fight for you.</p>";
+  $("you-hand").innerHTML = renderHand(y, myTurn);
   $("panel-actions").innerHTML = actionsHTML();
-  // Narrow screens get the same three decisions under the hand.
-  const quick = [
-    ["btn", "data-mode='remember'", !canRemember(y), "◈ Remember"],
-    ["btn violet", "data-mode='forget'",
-      y.memoryUsed || !totalEchoes(), "✕ Forget"],
-    ["btn primary", "data-end='1'", false, "End Turn"],
-  ];
-  $("quick-actions").innerHTML = myTurn
-    ? quick.map(([cls, attrs, off, label]) =>
-        "<button class='" + cls + "' " + attrs + " type='button'" +
-        (off ? " disabled" : "") + ">" + label + "</button>").join("")
-    : "";
+  $("quick-actions").innerHTML = renderQuickActions(y, myTurn);
   $("reading").innerHTML = readingHTML();
-  $("foe-echo-label").textContent = f.name + "'s Echoes";
-  // Sidebar data, top to bottom: law, intent, ledger. Each panel is
-  // a name, one sentence, and nothing else — the board carries detail.
-  const upcoming = G.laws[(G.lawIndex + 1) % G.laws.length];
-  const lawFrom = G.lawIndex * 3 + 1;
-  $("panel-law").innerHTML =
-    "<h2>Shelf Law · rounds " + lawFrom + "–" + (lawFrom + 2) + "</h2>" +
-    "<div class='law-name'>" + law().name + "</div>" +
-    "<div class='law-text'>" + law().text + "</div>" +
-    "<div class='law-next'>Next: <b>" + upcoming.name + "</b> · Keeper: " +
-    "<b>" + KEEPERS[G.keeper].passiveName + "</b></div>";
-  $("intent-h").textContent = "Keeper intent";
-  $("intent").innerHTML = intentHTML();
-  // The same plan, spoken in-scene over her own hand.
-  const plan = G.over ? null : AI.bestMemoryAction(f, y);
-  const target = plan ? CARD[plan.echo.id].name : "";
-  $("intent-bubble").innerHTML =
-    G.over ? "“The record is closed.”"
-    : !plan ? "“Play something worth remembering.”"
-    : plan.kind === "steal" ? "“Your <b>" + target + "</b> — I will take it.”"
-    : plan.kind === "replay" ? "“Your <b>" + target + "</b> — I will speak it again.”"
-    : plan.echo.owner === "you"
-      ? "“Your <b>" + target + "</b> comes off the record.”"
-      : "“Some of my own past has to go.”";
-  // Ledger: only the latest two traced numbers stay on screen.
-  $("ledger").innerHTML = G.log.slice(0, 2)
-    .map(entry => "<div class='log-line " + entry.kind + "'>" +
-      entry.html + "</div>")
-    .join("");
+  $("foe-echo-label").textContent = `${f.name}'s Echoes`;
+  renderSidebarPanels(y, f);
   G.bornUid = null;
 }
 
@@ -4217,30 +4590,80 @@ function openRules(){
   <p><kbd>1</kbd>–<kbd>8</kbd> play a card · <kbd>R</kbd> Remember · <kbd>F</kbd> Forget ·
      <kbd>E</kbd> end turn · <kbd>Esc</kbd> cancel · <kbd>M</kbd> mute · <kbd>H</kbd> these rules</p>`);
 }
-function openCodex(){
+/* The codex pictures the whole catalogue at one size, grouped by
+   suit, so the 48 can be counted rather than trusted. The depth
+   strip underneath traces decks, keepers, laws and traits back to
+   the same data the duel runs on. */
+const TRAIT_NOTES = {
+  Anchored: "cannot be stolen",
+  Trapped: "remembering costs 2 Clarity",
+  Barbed: "remembering costs 1 Clarity",
+  Volatile: "forgotten: owner takes 2",
+  Hollow: "forgotten: draw 1",
+};
+function suitTotal(suit){
+  return CARDS.filter(c => c.suit === suit).length;
+}
+function deckMini([key, deck]){
+  const counts = suitCounts(deck.list);
+  return `<span class="mini"><span class="thumb">` +
+    `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet">` +
+    `<use href="#art-${deck.art}"/></svg></span>` +
+    `<span><b>${deck.name}</b> · 30<small>` +
+    `Blade ${counts.Blade} · Mind ${counts.Mind} · ` +
+    `Veil ${counts.Veil}</small></span></span>`;
+}
+function keeperMini(keeper){
+  return `<span class="mini"><span class="thumb face">` +
+    `<svg viewBox="0 0 100 100">` +
+    `<use href="#portrait-${keeper.portrait}"/></svg></span>` +
+    `<span><b>${keeper.rank} · ${keeper.name}</b><small>` +
+    `${keeper.passiveName} — ${keeper.role}</small></span></span>`;
+}
+function codexIntro(){
+  return `<p class='codex-intro'><b>${CARDS.length} cards pictured</b>` +
+    ` as in hand — ` +
+    `<b style='color:#a11f47'>Blade ${suitTotal("Blade")}</b> ` +
+    `breaks bodies · ` +
+    `<b style='color:#6d4bc4'>Mind ${suitTotal("Mind")}</b> ` +
+    `empties them · ` +
+    `<b style='color:#0b7a83'>Veil ${suitTotal("Veil")}</b> ` +
+    `keeps you yourself. Teal ↻ = its Echo when Remembered. ` +
+    `Same-suit neighbours resonate.</p>`;
+}
+function codexGrid(){
+  const ordered = ["Blade", "Mind", "Veil"]
+    .flatMap(suit => CARDS.filter(c => c.suit === suit));
+  const faces = ordered
+    .map(card => cardHTML(card, {codex: true}))
+    .join("");
+  return `<div class="codex-grid">${faces}</div>`;
+}
+function codexDepth(){
   const traits = [...new Set(CARDS.map(c => c.trait).filter(Boolean))];
-  const traitNote = {Anchored:"cannot be stolen", Trapped:"remembering costs 2 Clarity",
-    Barbed:"remembering costs 1 Clarity", Volatile:"forgotten: owner takes 2", Hollow:"forgotten: draw 1"};
-  const deckMini = ([key,d]) => { const n = suitCounts(d.list);
-    return '<span class="mini"><span class="thumb"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet"><use href="#art-' + d.art + '"/></svg></span>' +
-      '<span><b>' + d.name + '</b> · 30<small>Blade ' + n.Blade + ' · Mind ' + n.Mind + ' · Veil ' + n.Veil + '</small></span></span>'; };
-  const keeperMini = k => '<span class="mini"><span class="thumb face"><svg viewBox="0 0 100 100"><use href="#portrait-' + k.portrait + '"/></svg></span>' +
-    '<span><b>' + k.rank + ' · ' + k.name + '</b><small>' + k.passiveName + ' — ' + k.role + '</small></span></span>';
+  const lawNames = LAWS
+    .map(lawEntry => lawEntry.name.replace("The ", ""))
+    .join(" · ");
+  const traitLine = traits
+    .map(trait => `${trait} ×` +
+      `${CARDS.filter(c => c.trait === trait).length} ` +
+      `(${TRAIT_NOTES[trait]})`)
+    .join(" · ");
+  const summary =
+    `<span class="mini"><span>` +
+    `<b>6 Shelf Laws · ${traits.length} traits · ` +
+    `Fresh→Deep→Ancient</b><small>${lawNames} — ${traitLine}` +
+    ` · age 0–1 / 2–3 / 4+</small></span></span>`;
+  return `<div class="codex-depth"><div class="depth-box">` +
+    `<div class="depth-row">` +
+    Object.entries(DECKS).map(deckMini).join("") +
+    KEEPERS.map(keeperMini).join("") +
+    summary +
+    `</div></div></div>`;
+}
+function openCodex(){
   openModal("Codex — the forty-eight, pictured",
-    "<p class='codex-intro'><b>" + CARDS.length + " cards pictured</b> as in hand — " +
-    "<b style='color:#a11f47'>Blade " + CARDS.filter(c=>c.suit==="Blade").length + "</b> breaks bodies · " +
-    "<b style='color:#6d4bc4'>Mind " + CARDS.filter(c=>c.suit==="Mind").length + "</b> empties them · " +
-    "<b style='color:#0b7a83'>Veil " + CARDS.filter(c=>c.suit==="Veil").length + "</b> keeps you yourself. " +
-    "Teal ↻ = its Echo when Remembered. Same-suit neighbours resonate.</p>" +
-    '<div class="codex-grid">' + ["Blade","Mind","Veil"].flatMap(suit =>
-      CARDS.filter(c=>c.suit===suit)).map(c => cardHTML(c, {codex:true})).join("") + "</div>" +
-    '<div class="codex-depth"><div class="depth-box"><div class="depth-row">' +
-        Object.entries(DECKS).map(deckMini).join("") + KEEPERS.map(keeperMini).join("") +
-        '<span class="mini"><span><b>6 Shelf Laws · ' + traits.length + ' traits · Fresh→Deep→Ancient</b><small>' +
-          LAWS.map(l => l.name.replace("The ","")).join(" · ") + ' — ' +
-          traits.map(t => t + ' ×' + CARDS.filter(c=>c.trait===t).length + ' (' + traitNote[t] + ')').join(" · ") +
-          ' · age 0–1 / 2–3 / 4+</small></span></span>' +
-      '</div></div></div>');
+    codexIntro() + codexGrid() + codexDepth());
 }
 
 /* ---------- screens ---------- */
