@@ -19,3 +19,7 @@ themselves.
   one decision, the Shelf Law in a sentence, the keeper's intent in a
   verb and a name, and the latest ledger lines — readable at thumbnail
   size, with every number traced to the board.
+- Card art keeps a uniform share of every card (about 55–56% of its
+  height in hand, Echo layer and codex alike), tags sit on the card
+  rim rather than across the artwork, and the codex pictures all 48
+  cards at one size so the catalogue can be counted, not trusted.
