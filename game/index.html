@@ -2396,8 +2396,10 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
       <div class="toolbar">
         <button class="tool" id="tool-rules" type="button">Rules</button>
         <button class="tool" id="tool-codex" type="button">Codex</button>
-        <button class="tool" id="tool-mute" type="button">Sound on</button>
-        <button class="tool" id="tool-restart" type="button">New duel</button>
+        <button class="tool" id="tool-mute" type="button"
+          aria-label="Toggle sound">Sound</button>
+        <button class="tool" id="tool-restart" type="button"
+          aria-label="Start a new duel">New duel</button>
       </div>
     </aside>
   </div>
@@ -4283,7 +4285,8 @@ function openSetup(){
 }
 function toggleMute(){
   Sound.muted = !Sound.muted;
-  $("tool-mute").textContent = Sound.muted ? "Sound off" : "Sound on";
+  $("tool-mute").textContent = Sound.muted ? "Muted" : "Sound";
+  $("tool-mute").setAttribute("aria-pressed", String(Sound.muted));
   if (!Sound.muted) Sound.ward();
 }
 $("btn-start").addEventListener("click", openSetup);
