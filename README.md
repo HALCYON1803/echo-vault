@@ -15,3 +15,7 @@ themselves.
   she will Forget, and what Remembering hers will cost you in Debt.
 - Static HTML, no network, no dependencies. Open `game/index.html`;
   `?stage=duel|fork|codex|endwin|endloss` stages the screenshots.
+- The sidebar leads with three big numbers (round, Focus, Debt), then
+  one decision, the Shelf Law in a sentence, the keeper's intent in a
+  verb and a name, and the latest ledger lines — readable at thumbnail
+  size, with every number traced to the board.

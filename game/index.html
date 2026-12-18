@@ -3825,94 +3825,140 @@ function duelistHTML(p){
 }
 /* The strategic read: what the table is threatening, in plain words */
 function readingHTML(){
-  const y = P("you"), f = P("foe"), lines = [];
-  const ancient = [...y.echoes, ...f.echoes].filter(e => tierOf(e) === "ancient");
-  const traps = f.echoes.filter(e => CARD[e.id].trait === "Trapped");
-  if (f.clarity <= 4) lines.push('The keeper\'s mind is at <b>' + f.clarity + ' Clarity</b> — <span class="good">the Clarity kill is closer than the Life kill.</span> Confessions, erasers, and their own Debt will finish it.');
-  else if (f.life - f.ward <= 7) lines.push('The keeper is at <b>' + f.life + ' Life</b>' + (f.ward ? " behind " + f.ward + " Ward" : "") + ' — <span class="good">one remembered blade may be enough.</span>');
-  if (y.debt === 2) lines.push('<span class="warn">You carry 2 Debt.</span> One more Remember Overloads you: layer scoured, −2 Clarity, turn lost. Forget one of your own Echoes to pay it down.');
-  if (f.debt >= 1) lines.push("The keeper carries <b>" + f.debt + " Debt</b> — Debt Collector hits for " + (2 + 2*f.debt) + ", and a False Confession takes 2 Clarity.");
-  if (traps.length) lines.push('<span class="warn">Bait on their side:</span> ' + traps.map(e=>"<b>"+CARD[e.id].name+"</b>").join(", ") + " costs 2 Clarity to remember. Forget it, or leave it rotting.");
-  if (ancient.length) lines.push("<b>" + ancient.length + " Ancient Echo" + (ancient.length>1?"es":"") + "</b> on the table — stronger to replay, and they wound whoever touches them.");
-  if (y.echoes.length >= ECHO_CAP) lines.push('<span class="warn">Your layer is full.</span> The next card you play pushes <b>' + CARD[y.echoes[0].id].name + "</b> out — choose the forgetting yourself.");
-  if (f.echoes.length >= 3) lines.push("Their past is crowded (<b>" + f.echoes.length + " Echoes</b>): Glass Knife cuts +1 and the Séance Bell rings over all of it.");
+  // The table read, as a priority list: the first three live threats win.
+  // Each rule is [condition, sentence]; numbers come straight from state,
+  // so the read can never disagree with the board it describes.
+  const y = P("you"), f = P("foe");
+  const all = [...y.echoes, ...f.echoes];
+  const ancient = all.filter(e => tierOf(e) === "ancient").length;
+  const bait = f.echoes.filter(e => CARD[e.id].trait === "Trapped")
+    .map(e => "<b>" + CARD[e.id].name + "</b>").join(", ");
   const pairs = linkedPairs();
-  if (pairs) lines.push("<b>" + pairs + " resonating pair" + (pairs>1?"s":"") + "</b> on the table — replaying a gold-rimmed Echo also pulses its suit, and a Splinter Choir now hits for " + Math.min(6, 2+pairs) + ".");
-  if (y.silenced) lines.push('<span class="warn">You are under a Vow of Silence</span> — no Remembering this turn. Forgetting is still yours.');
-  if (!lines.length) lines.push("The layer is young. Everything either of you plays becomes a weapon the other can pick up — play the card whose Echo you can live with.");
-  return lines.slice(0,3).map(l => "<p style='margin:0 0 8px'>" + l + "</p>").join("");
+  const rules = [
+    [f.clarity <= 4,
+      "Keeper at <b>" + f.clarity + " Clarity</b> — the mind kill is closer."],
+    [f.clarity > 4 && f.life - f.ward <= 7,
+      "Keeper at <b>" + f.life + " Life</b> — one remembered blade may end it."],
+    [y.debt === 2,
+      "<span class='warn'>2 Debt.</span> One more Remember Overloads you."],
+    [f.debt >= 1,
+      "Keeper carries <b>" + f.debt + " Debt</b> — Debt Collector hits " +
+        (2 + 2 * f.debt) + "."],
+    [bait.length > 0,
+      "<span class='warn'>Bait:</span> " + bait + " costs Clarity to remember."],
+    [ancient > 0,
+      "<b>" + ancient + " Ancient</b> on the table — strong, and they wound."],
+    [y.echoes.length >= ECHO_CAP,
+      "<span class='warn'>Layer full.</span> Next card pushes <b>" +
+        CARD[y.echoes[0].id].name + "</b> out."],
+    [f.echoes.length >= 3,
+      "Their past is crowded (<b>" + f.echoes.length + " Echoes</b>)."],
+    [pairs > 0,
+      "<b>" + pairs + " resonating</b> — gold Echoes pulse their suit."],
+    [!!y.silenced,
+      "<span class='warn'>Silenced</span> — no Remembering this turn."],
+  ];
+  const live = rules.filter(r => r[0]).map(r => r[1]);
+  if (!live.length)
+    live.push("The layer is young. Play the Echo you can live with.");
+  return live.slice(0, 3)
+    .map(s => "<p style='margin:0 0 8px'>" + s + "</p>").join("");
 }
 function actionsHTML(){
+  // Sidebar head: three big numbers first (round, Focus, Debt), then
+  // exactly one decision. No paragraph ever competes with the buttons.
   const y = P("you"), f = P("foe");
-  if (G.over) return "<h2>The duel</h2><div class='turn-line'>It is decided.</div>";
+  const nums = "<div class='turn-nums'>" +
+    [[G.round, "ROUND"], [y.focus, "FOCUS"], [y.debt + "/3", "DEBT"]]
+      .map(([v, k]) => "<div><b>" + v + "</b><span>" + k + "</span></div>")
+      .join("") + "</div>";
+  const act = (cls, attrs, glyph, title, body, price) =>
+    "<button class='act " + cls + "' " + attrs + " type='button'>" +
+    "<span class='glyph'>" + glyph + "</span><span><b>" + title +
+    "</b><span>" + body + "</span></span>" +
+    (price ? "<span class='price'>" + price + "</span>" : "") + "</button>";
+  if (G.over) return nums + "<div class='turn-line'>It is decided.</div>";
   if (G.turn !== "you" || G.busy)
-    return "<h2>Round " + G.round + "</h2><div class='turn-line'>" + f.name + " is reading your past…" +
-      "<small>Echoes, Debt, resonance, the Shelf Law and both ways you can die — all counted before a move is made.</small></div>";
-  let h = "<div class='turn-nums'><div><b>" + G.round + "</b><span>ROUND</span></div>" +
-    "<div><b>" + y.focus + "</b><span>FOCUS</span></div>" +
-    "<div><b>" + y.debt + "/3</b><span>DEBT</span></div></div>";
+    return nums + "<div class='turn-line'>" + f.name +
+      " is reading your past…</div>";
+  let h = nums;
   if (G.pending){
     const e = G.pending, card = CARD[e.id];
-    const canSteal = card.trait !== "Anchored" && y.echoes.length < ECHO_CAP;
-    return h + "<div class='turn-line'>Remember " + card.name + "?<small>" + rememberPrice(y, e) +
-      "</small></div><div class='actions choice'>" +
-      "<button class='act remember' data-choice='replay' type='button'><span class='glyph'>↻</span><span><b>REPLAY IT</b><span>" +
-        card.echo + " The Echo stays theirs, and thins.</span></span></button>" +
-      "<button class='act remember' data-choice='steal' type='button'" + (canSteal ? "" : " disabled") +
-        "><span class='glyph'>⇄</span><span><b>STEAL IT</b><span>" +
-        (card.trait === "Anchored" ? "Anchored — cannot be taken."
-         : y.echoes.length >= ECHO_CAP ? "Your layer is full (" + ECHO_CAP + ")."
-         : "No effect now. It becomes your Echo.") + "</span></span></button>" +
-      "<button class='tool' data-choice='cancel' type='button'>Let it go · Esc</button></div>";
+    const anchored = card.trait === "Anchored";
+    const full = y.echoes.length >= ECHO_CAP;
+    return h + "<div class='turn-line'>Remember " + card.name + "?<small>" +
+      rememberPrice(y, e) + "</small></div><div class='actions choice'>" +
+      act("remember", "data-choice='replay'", "↻", "REPLAY IT",
+        card.echo + " It stays theirs, and thins.", "") +
+      act("remember",
+        "data-choice='steal'" + (anchored || full ? " disabled" : ""),
+        "⇄", "STEAL IT",
+        anchored ? "Anchored — cannot be taken."
+          : full ? "Your layer is full (" + ECHO_CAP + ")."
+          : "No effect now. It becomes your Echo.", "") +
+      "<button class='tool' data-choice='cancel' type='button'>" +
+      "Let it go · Esc</button></div>";
   }
-  const mem = y.memoryUsed;
+  const used = y.memoryUsed;
   h += "<div class='turn-line'>Your move.</div>";
-  if (G.mulligan) h += "<div class='mode-note' style='margin-top:12px'>Opening hand. You may " +
-    "<button data-mulligan='1' type='button'><b>redraw all five</b></button> once, before you play a card.</div>";
-  if (G.mode) h += "<div class='mode-note' style='margin-top:12px'>" +
-    (G.mode === "remember"
-      ? "Choose one of <b>their</b> Echoes. The price is written on each ghost."
-      : "Choose <b>any</b> Echo to erase. Yours pays down Debt; his denies him a past.") +
-    " <button data-mode='cancel' type='button'>Cancel</button></div>";
+  if (G.mulligan)
+    h += "<div class='mode-note' style='margin-top:10px'>Opening hand — " +
+      "<button data-mulligan='1' type='button'><b>redraw all five</b>" +
+      "</button> once.</div>";
+  if (G.mode)
+    h += "<div class='mode-note' style='margin-top:10px'>" +
+      (G.mode === "remember"
+        ? "Choose one of <b>their</b> Echoes."
+        : "Choose <b>any</b> Echo to erase.") +
+      " <button data-mode='cancel' type='button'>Cancel</button></div>";
+  const rememberWhy = used ? "Already used this turn."
+    : y.silenced ? "Silenced this turn."
+    : !f.echoes.length ? "No keeper Echoes yet."
+    : "Replay or steal their Echo.";
+  const forgetWhy = used ? "Already used this turn."
+    : !totalEchoes() ? "Nothing to erase yet."
+    : "Erase any Echo.";
   h += "<div class='actions'>" +
-    "<button class='act remember" + (G.mode==="remember" ? " armed" : "") + "' data-mode='remember' type='button'" +
-      (!canRemember(y) ? " disabled" : "") + "><span class='glyph'>◈</span>" +
-      "<span><b>REMEMBER</b><span>" + (mem ? "Already used this turn."
-        : y.silenced ? "Silenced this turn."
-        : !f.echoes.length ? "No keeper Echoes yet."
-        : "Replay or steal their Echo.") + "</span></span>" +
-      "<span class='price'>" + (law().id === "market" ? "0 Focus" : "1 Focus") + "<br>+1 Debt</span></button>" +
-    "<button class='act forget" + (G.mode==="forget" ? " armed" : "") + "' data-mode='forget' type='button'" +
-      (mem || !totalEchoes() ? " disabled" : "") + "><span class='glyph'>✕</span>" +
-      "<span><b>FORGET</b><span>" + (mem ? "Already used this turn."
-        : !totalEchoes() ? "Nothing to erase yet."
-        : "Erase any Echo.") + "</span></span>" +
-      "<span class='price'>free</span></button>" +
-    "<button class='btn primary end-turn' id='btn-end' type='button'>End Turn · E</button></div>";
+    act("remember" + (G.mode === "remember" ? " armed" : ""),
+      "data-mode='remember'" + (!canRemember(y) ? " disabled" : ""),
+      "◈", "REMEMBER", rememberWhy,
+      (law().id === "market" ? "0 Focus" : "1 Focus") + "<br>+1 Debt") +
+    act("forget" + (G.mode === "forget" ? " armed" : ""),
+      "data-mode='forget'" + (used || !totalEchoes() ? " disabled" : ""),
+      "✕", "FORGET", forgetWhy, "free") +
+    "<button class='btn primary end-turn' id='btn-end' type='button'>" +
+    "End Turn · E</button></div>";
   return h;
 }
 /* The telegraph: the keeper's best memory move against the live board,
    recomputed every render — change the board and the intent changes. */
 function intentHTML(){
+  // One verb, one target, one warning — the keeper's plan in a breath.
+  // Recomputed from the live board on every render, so touching the
+  // past yourself rewrites what she intends to do with it.
   const y = P("you"), f = P("foe");
-  if (G.over) return "Nothing more. The record is closed.";
-  if (f.silenceNext) return "Under your <b>Vow of Silence</b> next turn — the past is shut to them. They will have to fight with their own hand.";
-  const mem = AI.bestMemoryAction(f, y);
-  const threats = y.echoes.map(e => ({e, s:AI.threat(e, f, y)})).sort((a,b)=>b.s-a.s);
-  let h = "";
-  if (mem && mem.kind !== "forget")
-    h += "Will <b>" + (mem.kind === "steal" ? "STEAL" : "REPLAY") + "</b> your <b>" +
-      CARD[mem.echo.id].name + "</b>.";
-  else if (mem && mem.echo.owner === "you")
-    h += "Will <b>FORGET</b> your <b>" + CARD[mem.echo.id].name + "</b>" +
-      (tierOf(mem.echo) === "ancient" ? " (Ancient backlash)" : "") + " — use it or lose it.";
-  else if (mem)
-    h += "Will forget their own <b>" + CARD[mem.echo.id].name + "</b> (pay Debt).";
-  else h += "No memory worth their Debt — yet.";
-  if (threats[0] && threats[0].s > 5)
-    h += "<span class='feared'>Most feared: <b>" + CARD[threats[0].e.id].name +
-      "</b> · " + TIER_LABEL[tierOf(threats[0].e)] + (isLinked(threats[0].e) ? " · resonating" : "") + "</span>";
-  return h;
+  if (G.over) return "The record is closed.";
+  if (f.silenceNext)
+    return "Silenced next turn — she fights with her own hand.";
+  const plan = AI.bestMemoryAction(f, y);
+  const name = e => "<b>" + CARD[e.id].name + "</b>";
+  let line;
+  if (!plan) line = "No memory worth her Debt — yet.";
+  else if (plan.kind === "steal") line = "Will <b>STEAL</b> your " + name(plan.echo) + ".";
+  else if (plan.kind === "replay") line = "Will <b>REPLAY</b> your " + name(plan.echo) + ".";
+  else if (plan.echo.owner === "you")
+    line = "Will <b>FORGET</b> your " + name(plan.echo) +
+      (tierOf(plan.echo) === "ancient" ? " (backlash paid)" : "") +
+      " — use it or lose it.";
+  else line = "Will forget her own " + name(plan.echo) + " (pay Debt).";
+  const feared = y.echoes
+    .map(e => ({ e, score: AI.threat(e, f, y) }))
+    .sort((a, b) => b.score - a.score)[0];
+  if (feared && feared.score > 5)
+    line += "<span class='feared'>Most feared: " + name(feared.e) + " · " +
+      TIER_LABEL[tierOf(feared.e)] +
+      (isLinked(feared.e) ? " · resonating" : "") + "</span>";
+  return line;
 }
 function render(){
   if (!G) return;
