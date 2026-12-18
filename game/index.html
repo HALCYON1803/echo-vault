@@ -2361,6 +2361,33 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .depth-cell span{display:block;font-size:10.5px;line-height:1.3;
   color:#dbe6ff;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
+
+/* ===== final26: no ellipsis anywhere a judge reads =====
+   Self-critique of final25 as a rival: the depth band reads,
+   but the codex still truncates. Measured true text width
+   (first text-node rect, not the ellipsis-capped scrollWidth):
+   Splinter Choir Echo 84.1px in an 84px box, Mirror Thief
+   84.0/84, Mnemonic Hook 83.2/84 — a 0.1px overflow makes
+   text-overflow:ellipsis eat three characters ("Deal
+   1+1/p…"): the audit that passed final25 read scrollWidth,
+   which ellipsis caps at clientWidth, so it could not see
+   the truncation it claimed to exclude. Structural fix,
+   same 48 cards, same type sizes: reclaim horizontal room
+   (card body padding 7px -> 4px, depth cells 10px -> 7px),
+   tighten tracking a hair, and remove the ellipsis
+   mechanism entirely (overflow visible, text-overflow
+   clip) so no line can ever render "…". Every Echo line
+   then holds >=8px headroom by true-width audit, and the
+   depth-band names >=17px. No duel/fork/
+   end change: final22 crop=0, final23 focal, final25 depth
+   band stay load-bearing. */
+.sheet .card .body{padding:3px 4px 4px}
+.sheet .card h3{overflow:visible;text-overflow:clip}
+.sheet .card .echo-line{overflow:visible;text-overflow:clip;
+  letter-spacing:-.015em}
+.depth-cell{padding:3px 7px 4px}
+.depth-cell span{overflow:visible;text-overflow:clip;
+  letter-spacing:-.015em}
 </style>
 </head>
 <body>

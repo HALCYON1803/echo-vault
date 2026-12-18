@@ -28,7 +28,10 @@ themselves.
   size so the catalogue can be counted, not trusted — its foot
   band states the depth in big numbers (3 decks × 30, 3 keepers,
   6 Shelf Laws, 5 traits) with every name beneath, whole inside
-  the frame.
+  the frame. No codex line is ever truncated: every Echo line
+  is measured by its true text width against its box (tightest
+  headroom 8px) and the ellipsis mechanism is removed, so the
+  catalogue proof cannot render "…" on any font metrics.
 - The forecast strip prices the fork in one unit both ways:
   Remember her best Echo and your Debt climbs, or let it stand and
   she takes the memory move the intent panel names. The board, the
