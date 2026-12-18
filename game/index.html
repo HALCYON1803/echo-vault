@@ -2174,6 +2174,52 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .hand .card .art{height:104px}
 .hand .card .body{height:88px}
 .board .zone:last-child{padding-bottom:4px}
+/* ===== final23: one decision owns the screen =====
+   Overall self-critique vs thumbnail winners (STAMPCHAIN
+   lesson, own concept/code): final22 is deep but fragmented
+   — eight Echoes, five hand cards, keeper, next-play and a
+   text sidebar all shout at the same volume, so at 768 no
+   single verb/number owns the frame. Structural fix, no
+   height-budget change (final22 crop=0 load-bearing):
+   (1) the fork becomes THE focal: giant A/B decision bar,
+   Debt 2->3 OVERLOAD is the biggest line on the board;
+   (2) Life/Clarity + Round/Focus/Debt numbers grow again,
+   cost coins grow; (3) sidebar small print that duplicates
+   the board (law-next, feared line, 2nd ledger line) is
+   cut so Remember/Forget buttons grow; (4) a vault-door
+   arch glow centres behind the Echo Layer and the
+   threatened Echo lifts above its row. Less text, bigger
+   focal, bigger numbers — same cards, same system. */
+.board{background:
+  radial-gradient(ellipse 62% 46% at 50% 47%,rgba(95,227,224,.16),transparent 70%),
+  radial-gradient(ellipse 40% 30% at 50% 47%,rgba(255,209,102,.14),transparent 72%),
+  linear-gradient(180deg,rgba(38,58,120,.55),rgba(10,16,40,.35) 55%,rgba(6,10,28,.6))}
+.forecast{gap:10px}
+.forecast span{font-size:15px;padding:5px 18px;border-width:2px;
+  letter-spacing:.01em}
+.forecast .fc-a{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 30px rgba(255,209,102,.6)}
+.forecast .fc-b{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 26px rgba(177,140,255,.55)}
+.divider span{font-size:12px;opacity:.92}
+.meter{grid-template-columns:52px 1fr 72px}
+.meter .num{font-size:31px}
+.meter .num small{font-size:12px}
+.bar{height:14px}
+.cost{width:38px;height:38px;font-size:22px}
+.echo.threatened{transform:translateY(-3px) scale(1.025);z-index:3;
+  outline-width:3px}
+.side .turn-nums b{font-size:36px}
+.side .turn-line{font-size:22px}
+.side .act{padding:10px 11px}
+.side .act b{font-size:17px}
+.side .act span{font-size:12px}
+.side .act .price{font-size:13px}
+.side .law-name{font-size:23px}
+.side .law-next,.side .intent .feared{display:none}
+.side .ledger .log-line:nth-child(2){display:none}
+.side .ledger{max-height:44px}
+.chip{opacity:.78}
+.hand .card h3{font-size:16.5px}
+.echo h4{font-size:14.8px;line-height:1.12}
 </style>
 </head>
 <body>
