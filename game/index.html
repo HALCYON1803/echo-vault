@@ -1772,6 +1772,96 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
 #end .end-portrait{box-shadow:0 24px 50px rgba(0,0,0,.65),0 0 40px rgba(255,210,120,.38)}
 #end .end-portrait.winner{box-shadow:0 24px 50px rgba(0,0,0,.65),0 0 58px rgba(255,209,102,.8)}
 #end .end-echo{box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 16px rgba(255,226,160,.22)}
+/* ===== final16: win/loss NO cream at all, ground = main duel board =====
+   User call 21:09: drop ALL cream on the end screen and make it
+   like the main ground. The end ground now reuses the duel
+   board's exact blue-vault gradient stack (warm centre glow,
+   blue body, teal floor) over the jar shelves; ledger, name
+   plates, story and echo chips are navy panels with light text,
+   gold only as a rim. No cream fill, no cream text anywhere
+   on win/loss. Duel/codex/sidebar untouched. */
+#end{
+  background:
+    radial-gradient(ellipse 74% 48% at 50% 42%,rgba(255,220,150,.42),transparent 72%),
+    radial-gradient(ellipse 92% 58% at 50% 40%,rgba(124,174,245,.85),transparent 78%),
+    radial-gradient(ellipse 58% 36% at 50% 112%,rgba(47,190,200,.52),transparent 72%),
+    radial-gradient(ellipse 40% 30% at 88% 6%,rgba(150,110,255,.34),transparent 70%),
+    linear-gradient(180deg,#27407c,#14265a 58%,#1a346e);
+}
+#end .end-title{color:#eafffd}
+#end .end-verdict{color:#ffd166}
+#end .end-story{
+  background:linear-gradient(180deg,rgba(16,28,64,.94),rgba(8,14,36,.96));
+  border:1.5px solid rgba(232,196,118,.8);
+  color:#e8edff;
+}
+#end .final-ledger{
+  background:linear-gradient(180deg,rgba(22,38,84,.96),rgba(10,18,44,.97));
+  border:2px solid #e8c476;color:#e8edff;
+  box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 28px rgba(95,227,224,.25),inset 0 1px 0 rgba(160,200,255,.35);
+}
+#end .final-ledger div+div{border-left-color:rgba(124,174,245,.4)}
+#end .final-ledger b{color:#eafffd;text-shadow:0 0 16px rgba(95,227,224,.45)}
+#end .final-ledger span{color:#a9bde8}
+#end .end-portrait{background:#0a173c;border-color:#e8c476}
+#end .end-portrait .plate{
+  background:linear-gradient(180deg,#16265a,#0a173c);
+  color:#e8edff;border-top:2px solid #e8c476;
+}
+#end .end-portrait .plate b{color:#eafffd}
+#end .end-portrait .plate span{color:#ffd166}
+#end .end-portrait.foe-side .plate{background:linear-gradient(180deg,#2c1a66,#140a38)}
+#end .end-portrait.foe-side .plate span{color:#cdbcf5}
+#end .end-echo{
+  background:linear-gradient(180deg,rgba(22,38,84,.94),rgba(10,18,44,.95));
+  border-color:#7cc4e8;color:#e8edff;
+}
+#end .end-echo.foe-side{border-color:#b18cff}
+#end .end-echo b{color:#eafffd}
+#end .end-echo small{color:#a9bde8}
+#end .btn{color:#e8edff}
+#end .btn.primary{color:#eafffd}
+/* Sidebar follows the same call (user 21:11): the cream data
+   column becomes main-ground blue vault — navy panels, light
+   text, big Round/Focus/Debt numbers unchanged in size. */
+.side .panel,.side .law-panel{
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,rgba(124,174,245,.35),transparent 75%),
+    linear-gradient(180deg,#1d3268,#101f4c 60%,#142a5e);
+  border:2px solid #e8c476;color:#e8edff;
+  box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(160,200,255,.4);
+}
+.side .panel h2{color:#ffd166}
+.side .turn-line{color:#eafffd}
+.side .turn-line small{color:#c3d2f5}
+.side .turn-nums div{background:linear-gradient(180deg,#0a173c,#060d24);border:1.5px solid #e8c476}
+.side .turn-nums b{color:#eafffd}
+.side .turn-nums span{color:#ffd166}
+.side .act{background:linear-gradient(180deg,rgba(34,54,110,.95),rgba(16,28,64,.97));border-color:#7cc4e8;color:#e8edff}
+.side .act b{color:#eafffd}
+.side .act span{color:#c3d2f5}
+.side .act .price{color:#ffd166}
+.side .act.remember .glyph{color:#5fe3e0;border-color:#5fe3e0}
+.side .act.forget .glyph{color:#cdbcf5;border-color:#b18cff}
+.side .law-name{color:#eafffd}
+.side .law-text{color:#e8edff}
+.side .law-text b{color:#ffd166}
+.side .law-next{color:#a9bde8;border-top-color:rgba(124,174,245,.55)}
+.side .law-next b{color:#ff9db4}
+.side .intent{color:#e8edff}
+.side .intent b{color:#ff9db4}
+.side .intent .feared{color:#a9bde8}
+.side .log-line{color:#c3d2f5;border-bottom-color:rgba(124,174,245,.35)}
+.side .log-line.big{color:#eafffd}
+.side .log-line .math{color:#ffd166}
+.side .reading{color:#c3d2f5}
+.side .reading b{color:#eafffd}
+.side .reading .warn{color:#ff9db4}
+.side .reading .good{color:#5fe3e0}
+.side .tool{background:linear-gradient(180deg,#1d3268,#101f4c);border-color:#e8c476;color:#e8edff}
+.side .tool:hover{color:#eafffd;border-color:#ffd166}
+.side .mode-note{background:linear-gradient(180deg,#2c1a66,#140a38);border-color:#b18cff;color:#e8edff}
+.side .mode-note button{color:#ffd166}
 </style>
 </head>
 <body>
