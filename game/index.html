@@ -2388,6 +2388,39 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .depth-cell{padding:3px 7px 4px}
 .depth-cell span{overflow:visible;text-overflow:clip;
   letter-spacing:-.015em}
+
+/* ===== final27: painterly plate, catalogue reads at 768 =====
+   Self-critique of final26 as a rival: no truncation and the
+   fork owns the board, but card art still reads as flat
+   vector pictograms at thumbnail and the 48-card codex is
+   a dense navy grid whose names vanish at 768. Structural
+   fix, same layout/counts/type sizes, no height change:
+   every art band gets a warm key-light wash, deeper
+   saturation/contrast and a soft inner vignette so motifs
+   sit in a painted vault plate instead of on flat fill;
+   codex names/effects go brighter and heavier, suit rims
+   glow by family (Blade rose, Mind violet, Veil teal) so
+   the 15/17/16 split is countable by colour at 768, and
+   the depth band numbers grow. Duel/fork/end geometry is
+   untouched: final22 crop=0, final23 focal, final26
+   no-ellipsis stay load-bearing. */
+.card .art{filter:saturate(1.22) contrast(1.08) brightness(1.05)}
+.card .art::after{content:"";position:absolute;inset:0;
+  pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 18%,
+    rgba(255,209,102,.16),transparent 55%),
+    radial-gradient(130% 110% at 50% 55%,
+    transparent 58%,rgba(2,6,20,.38))}
+.sheet .card{border-width:1.5px;border-color:var(--suit);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.45)}
+.sheet .card h3{color:#ffffff;font-weight:800;
+  text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.sheet .card .codex-text{color:#eef3ff;font-weight:650}
+.sheet .card .echo-line{color:#8fe9e6;font-weight:750}
+.depth-cell b{font-size:20px}
+.depth-cell{border-color:rgba(255,209,102,.9)}
+.hand .card,.echo{box-shadow:0 6px 18px rgba(0,0,0,.5),
+  inset 0 1px 0 rgba(255,255,255,.14)}
 </style>
 </head>
 <body>

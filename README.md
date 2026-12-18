@@ -32,6 +32,10 @@ themselves.
   is measured by its true text width against its box (tightest
   headroom 8px) and the ellipsis mechanism is removed, so the
   catalogue proof cannot render "…" on any font metrics.
+  Every art band carries a warm key-light wash and inner
+  vignette over saturated colour, and codex rims glow in
+  suit colour (Blade rose, Mind violet, Veil teal) so the
+  15/17/16 split is countable by colour at thumbnail size.
 - The forecast strip prices the fork in one unit both ways:
   Remember her best Echo and your Debt climbs, or let it stand and
   she takes the memory move the intent panel names. The board, the
