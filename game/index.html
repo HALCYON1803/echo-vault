@@ -2143,6 +2143,37 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
   border-color:rgba(255,209,102,.65);color:#e8edff}
 .depth-box h4{color:#ffd166}
 .mini{color:#dbe6ff}.mini small{color:#aebfe8}
+/* ===== final22: whole hand cards inside the 800px frame =====
+   User caught what the overlap audit missed: it checked text
+   against its own card, never the card against the viewport.
+   Measured final21 duel: hand cards y607.6 bottom803.6,
+   Echo lines bottom801.6-803.3, board bottom827.6 in an
+   800px frame — the bottom strip of every hand card (the
+   ECHO line) was cut off in shots 1-2. Fix reclaims ~38px
+   of height budget without touching type sizes: next-play
+   art/arrow trim (~16px), each Echo row 152->142 with art
+   84->74 (52.1% share, body 68 kept whole), divider/forecast/zone
+   padding trim, hand 196->192 with art
+   108->104 (54.2% share, body 88 kept so 2-line effects
+   plus meta plus Echo line still fit inside the card).
+   final18 overlap=0 stay load-bearing; final22 audit adds
+   viewport-crop=0: every card/Echo/codex/win element must
+   sit fully inside 1280x800, checked per element. */
+.next-card .next-art{height:78px}
+.next-body{padding:4px 10px 3px}
+.next-arrow{padding:2px 10px;font-size:11.5px}
+.keeper-figure{min-height:84px}
+.echo,.slot-empty{height:142px;min-height:142px}
+.echo .art{height:74px}
+.echo .body{height:68px}
+.divider{padding:0 16px}
+.divider span{padding:2px 14px}
+.forecast span{padding:2px 14px}
+.zone{padding:1px 16px}
+.hand .card{height:192px}
+.hand .card .art{height:104px}
+.hand .card .body{height:88px}
+.board .zone:last-child{padding-bottom:4px}
 </style>
 </head>
 <body>
