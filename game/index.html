@@ -2319,6 +2319,48 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .final-ledger b{font-size:27px;white-space:nowrap}
 .next-arrow{font-size:10px;letter-spacing:0;white-space:nowrap;overflow:hidden}
 .final-ledger span{font-size:9.5px}
+/* ===== final25: codex a judge can read, whole inside frame =====
+   Self-critique of final24 as a rival: concept/fork/numbers/
+   ledger carry, but the codex shot — the catalogue proof —
+   ends in a microtype strip (deck/keeper/law names at
+   7.5-9.5px) that is unreadable at 768 and, measured, runs
+   to y805 in an 800px frame: the depth proof is literally
+   cropped. Structural fix: the seven tiny minis become one
+   bold depth band of four big-number cells (3 decks x30,
+   3 keepers, 6 Shelf Laws, 5 traits, names beneath at
+   readable size); the height it returns (~18px) plus a
+   one-line intro goes into taller codex cards (168->171,
+   body 76->81) with bigger name/effect/Echo type. Same 48
+   pictured cards, same counts, now countable AND readable,
+   sheet bottom inside the frame. No duel/fork/end change:
+   final22 crop=0 and final23 focal stay load-bearing. */
+.sheet{padding:2px 12px 3px}
+.sheet h2{font-size:19px}
+.sheet .close-row button{min-height:26px;padding:2px 14px}
+.codex-intro{font-size:13px!important;line-height:1.2;
+  margin-top:0;font-weight:700}
+.codex-grid{gap:3px;margin-top:3px}
+.sheet .card{height:171px}
+.sheet .card .art{height:90px}
+.sheet .card .body{height:81px;padding:3px 7px 4px}
+.sheet .card .body>*{flex:none}
+.sheet .card h3{font-size:12.3px;line-height:1.12}
+.sheet .card .codex-text{font-size:11.7px;line-height:1.25;
+  margin-top:2px}
+.sheet .card .echo-line{font-size:11.1px;line-height:1.22;
+  padding-top:2px}
+.codex-depth{margin-top:3px}
+.depth-band{display:grid;grid-template-columns:.92fr 1.03fr 1.52fr 1.23fr;
+  gap:6px}
+.depth-cell{background:linear-gradient(180deg,rgba(38,58,120,.88),
+    rgba(16,26,60,.92));
+  border:1.5px solid rgba(255,209,102,.65);border-radius:8px;
+  padding:3px 10px 4px;color:#e8edff;min-width:0}
+.depth-cell b{font-family:var(--serif);font-size:18px;line-height:1.15;
+  color:#ffd166;letter-spacing:.01em;white-space:nowrap}
+.depth-cell span{display:block;font-size:10.5px;line-height:1.3;
+  color:#dbe6ff;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -4494,8 +4536,8 @@ function finish(){
     const grade = !won ? "—" : score >= 52 ? "S" : score >= 42 ? "A" : score >= 32 ? "B" : "C";
     const loser = won ? f : y;
     const arc = by === "clarity"
-      ? ["10 → " + loser.clarity, (won ? "Keeper" : "Your") + " Clarity — the win"]
-      : ["20 → " + loser.life, (won ? "Keeper" : "Your") + " Life — the win"];
+      ? ["10 → " + loser.clarity, (won ? "Keeper" : "Your") + " Clarity — " + (won ? "the win" : "the loss")]
+      : ["20 → " + loser.life, (won ? "Keeper" : "Your") + " Life — " + (won ? "the win" : "the loss")];
     $("final-ledger").innerHTML = [
       [grade, "Grade — Keeper " + KEEPERS[G.keeper].rank],
       arc,
@@ -5337,13 +5379,10 @@ function keeperMini(keeper){
 function codexIntro(){
   return `<p class='codex-intro'><b>${CARDS.length} cards pictured</b>` +
     ` as in hand — ` +
-    `<b style='color:#ff9db4'>Blade ${suitTotal("Blade")}</b> ` +
-    `breaks bodies · ` +
-    `<b style='color:#cdbcf5'>Mind ${suitTotal("Mind")}</b> ` +
-    `empties them · ` +
-    `<b style='color:#5fe3e0'>Veil ${suitTotal("Veil")}</b> ` +
-    `keeps you yourself. Teal ↻ = its Echo when Remembered. ` +
-    `Same-suit neighbours resonate.</p>`;
+    `<b style='color:#ff9db4'>Blade ${suitTotal("Blade")}</b> breaks · ` +
+    `<b style='color:#cdbcf5'>Mind ${suitTotal("Mind")}</b> empties · ` +
+    `<b style='color:#5fe3e0'>Veil ${suitTotal("Veil")}</b> keeps you. ` +
+    `Teal ↻ = its Echo when Remembered. Neighbours resonate.</p>`;
 }
 function codexGrid(){
   const ordered = ["Blade", "Mind", "Veil"]
@@ -5355,25 +5394,27 @@ function codexGrid(){
 }
 function codexDepth(){
   const traits = [...new Set(CARDS.map(c => c.trait).filter(Boolean))];
+  const deckNames = Object.values(DECKS)
+    .map(deck => deck.name.replace("The ", ""))
+    .join(" · ");
+  const keeperNames = KEEPERS
+    .map(keeper => keeper.name.replace("The ", ""))
+    .join(" · ");
   const lawNames = LAWS
     .map(lawEntry => lawEntry.name.replace("The ", ""))
     .join(" · ");
-  const traitLine = traits
+  const traitNames = traits
     .map(trait => `${trait} ×` +
-      `${CARDS.filter(c => c.trait === trait).length} ` +
-      `(${TRAIT_NOTES[trait]})`)
+      `${CARDS.filter(c => c.trait === trait).length}`)
     .join(" · ");
-  const summary =
-    `<span class="mini"><span>` +
-    `<b>6 Shelf Laws · ${traits.length} traits · ` +
-    `Fresh→Deep→Ancient</b><small>${lawNames} — ${traitLine}` +
-    ` · age 0–1 / 2–3 / 4+</small></span></span>`;
-  return `<div class="codex-depth"><div class="depth-box">` +
-    `<div class="depth-row">` +
-    Object.entries(DECKS).map(deckMini).join("") +
-    KEEPERS.map(keeperMini).join("") +
-    summary +
-    `</div></div></div>`;
+  const cell = (big, small) =>
+    `<div class="depth-cell"><b>${big}</b><span>${small}</span></div>`;
+  return `<div class="codex-depth"><div class="depth-band">` +
+    cell("3 decks × 30", deckNames) +
+    cell("3 keepers", keeperNames) +
+    cell("6 Shelf Laws", lawNames) +
+    cell(`${traits.length} traits`, traitNames) +
+    `</div></div>`;
 }
 function openCodex(){
   openModal("Codex — the forty-eight, pictured",

@@ -25,7 +25,10 @@ themselves.
   edge to edge behind the sharp, uncropped artwork, so no card is
   an icon floating on void. Tags sit on the card rim rather than
   across the artwork, and the codex pictures all 48 cards at one
-  size so the catalogue can be counted, not trusted.
+  size so the catalogue can be counted, not trusted — its foot
+  band states the depth in big numbers (3 decks × 30, 3 keepers,
+  6 Shelf Laws, 5 traits) with every name beneath, whole inside
+  the frame.
 - The forecast strip prices the fork in one unit both ways:
   Remember her best Echo and your Debt climbs, or let it stand and
   she takes the memory move the intent panel names. The board, the
