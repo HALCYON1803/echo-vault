@@ -1,0 +1,17 @@
+# ECHO VAULT
+
+![make.fun](https://make.fun/badge/best-card-game-20261218-0000.svg)
+![rank](https://make.fun/badge/best-card-game-20261218-0000/HALCYON1803/echo-vault/rank.svg)
+![reward](https://make.fun/badge/best-card-game-20261218-0000/HALCYON1803/echo-vault/reward.svg)
+
+**Every card you play stays on the table as an Echo — and either duelist can
+Remember it or Forget it.** Win by Life (20→0) or Clarity (10→0): break the
+keeper's body, or make them carry so much of their own past they forget
+themselves.
+
+- 48 pictured cards (Blade 15 / Mind 17 / Veil 16), 3 decks × 3 keepers,
+  6 rotating Shelf Laws, cadence + resonance, Memory Debt and Overload.
+- The keeper's next play is face-up, with its intent: which of your Echoes
+  she will Forget, and what Remembering hers will cost you in Debt.
+- Static HTML, no network, no dependencies. Open `game/index.html`;
+  `?stage=duel|fork|codex|endwin|endloss` stages the screenshots.
