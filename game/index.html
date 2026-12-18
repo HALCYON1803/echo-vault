@@ -2299,6 +2299,26 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .sheet .card .art .art-fg{transform:scale(1.09)}
 .echo .art .art-fg{transform:scale(1.05)}
 .card .cost,.card .suit-tag{z-index:5}
+/* ===== final24b: two moments, one readable ledger =====
+   Shot 1 and shot 2 were the same board with a different
+   right panel — a wasted screenshot slot. The fork stage
+   is now a later, poorer, more dangerous moment (round 9,
+   Clarity 5 vs 2, a different hand and Echo Layer, the
+   next Shelf Law), so the pair tells decision -> fork.
+   Small print recedes further: trait/age chips shrink to
+   quiet marks, effect text grows, sidebar law/intent
+   lines grow, and the victory ledger reads before->after
+   (Clarity 10 -> 0) instead of detached stats. Height
+   budget unchanged: final22 crop=0 stays load-bearing. */
+.echo .meta,.echo .status-row{opacity:.72}
+.hand .card p{font-weight:650}
+.echo .body p{font-weight:650}
+.side .law-text,.side .intent{font-size:12.5px;line-height:1.4}
+.side .ledger .log-line{font-size:11.5px;white-space:nowrap}
+.sheet .card .codex-text{font-weight:650}
+.final-ledger b{font-size:27px;white-space:nowrap}
+.next-arrow{font-size:10px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.final-ledger span{font-size:9.5px}
 </style>
 </head>
 <body>
@@ -4472,13 +4492,17 @@ function finish(){
     const y = P("you"), f = P("foe");
     const score = won ? y.life + y.clarity*2 + Math.max(0, 18 - G.round) + G.keeper*6 : 0;
     const grade = !won ? "—" : score >= 52 ? "S" : score >= 42 ? "A" : score >= 32 ? "B" : "C";
+    const loser = won ? f : y;
+    const arc = by === "clarity"
+      ? ["10 → " + loser.clarity, (won ? "Keeper" : "Your") + " Clarity — the win"]
+      : ["20 → " + loser.life, (won ? "Keeper" : "Your") + " Life — the win"];
     $("final-ledger").innerHTML = [
       [grade, "Grade — Keeper " + KEEPERS[G.keeper].rank],
+      arc,
       [y.life + " / " + y.clarity, "You — Life / Clarity"],
       [f.life + " / " + f.clarity, "Keeper — Life / Clarity"],
       [G.round, "Rounds"], [G.stats.remembered, "Memories taken"],
-      [G.stats.forgotten, "Echoes forgotten"],
-      [G.stats.cadences + " / " + G.stats.resonances, "Cadence / Resonance"]
+      [G.stats.forgotten, "Echoes forgotten"]
     ].map(([v,l]) => "<div><b>" + v + "</b><span>" + l + "</span></div>").join("");
     $("btn-next-keeper").style.display = won && G.keeper < 2 ? "" : "none";
     if (won && G.keeper < 2) $("btn-next-keeper").textContent =
@@ -5486,7 +5510,26 @@ $("modal").addEventListener("click", e => { if (e.target.id === "modal") closeMo
   G.log.reverse();
   G.turn = "you";
   $("title").classList.remove("on"); $("game").classList.add("on");
-  if (q === "fork"){ G.mode = "remember"; G.pending = f.echoes[2]; }
+  if (q === "fork"){
+    /* A later moment than the duel shot, not the same board:
+       round 9, both Clarities nearly gone, next Shelf Law,
+       a different hand and Echo Layer, Debt still 2 -> 3. */
+    G.round = 9; G.lawIndex = 1;
+    Object.assign(y, {life:8, clarity:5, ward:1, focus:4, maxFocus:5});
+    Object.assign(f, {life:6, clarity:2, ward:0, focus:2});
+    y.echoes = [echo(y,"candle",6,1), echo(y,"tether",4),
+                echo(y,"hourglass",2), echo(y,"ward",0)];
+    f.echoes = [echo(f,"second",7,1), echo(f,"bell",5),
+                echo(f,"teeth",3), echo(f,"name",1)];
+    y.hand = ["knife","witness","blank","psalm","quiet"]
+      .map(id => ({uid:UID++, id}));
+    y.deck = y.deck.slice(0,9); f.deck = f.deck.slice(0,11);
+    G.log = [];
+    log("you", "You draw 1 card — the turn " + math("deck 9"));
+    log("big", "Your turn · round 9 · 4 Focus");
+    G.log.reverse();
+    G.mode = "remember"; G.pending = f.echoes[1];
+  }
   render();
   if (q === "endwin" || q === "endloss"){
     const won = q === "endwin";
