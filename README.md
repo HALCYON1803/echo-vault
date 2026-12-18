@@ -20,9 +20,12 @@ themselves.
   verb and a name, and the latest ledger lines — readable at thumbnail
   size, with every number traced to the board.
 - Card art keeps a uniform share of every card (about 55–56% of its
-  height in hand, Echo layer and codex alike), tags sit on the card
-  rim rather than across the artwork, and the codex pictures all 48
-  cards at one size so the catalogue can be counted, not trusted.
+  height in hand, Echo layer and codex alike) and fills its whole
+  band: a blurred enlarged copy of the same motif paints the scene
+  edge to edge behind the sharp, uncropped artwork, so no card is
+  an icon floating on void. Tags sit on the card rim rather than
+  across the artwork, and the codex pictures all 48 cards at one
+  size so the catalogue can be counted, not trusted.
 - The forecast strip prices the fork in one unit both ways:
   Remember her best Echo and your Debt climbs, or let it stand and
   she takes the memory move the intent panel names. The board, the
