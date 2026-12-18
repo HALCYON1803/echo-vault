@@ -4008,18 +4008,36 @@ function render(){
     fc.innerHTML = html;
     fc.style.display = html ? "" : "none";
   }
+  // Hand: a card is live only on your turn, only if Focus covers it,
+  // and it glows when its suit continues the cadence of the layer.
   const myTurn = G.turn === "you" && !G.busy && !G.over && !G.pending;
-  $("you-hand").innerHTML = y.hand.map((c,i) => {
-    const card = CARD[c.id], afford = card.cost <= y.focus;
-    return cardHTML(card, {button:true, uid:c.uid, key:i+1, unaffordable:!afford,
-                           cadence: myTurn && cadenceCard(y, card),
-                           disabled: !myTurn || !afford});
-  }).join("") || '<p style="color:var(--muted);font-family:var(--serif);font-style:italic">Empty hands. The Echoes will have to fight for you.</p>';
+  $("you-hand").innerHTML = y.hand.length
+    ? y.hand.map((held, i) => {
+        const card = CARD[held.id];
+        const afford = card.cost <= y.focus;
+        return cardHTML(card, {
+          button: true,
+          uid: held.uid,
+          key: i + 1,
+          unaffordable: !afford,
+          cadence: myTurn && cadenceCard(y, card),
+          disabled: !myTurn || !afford,
+        });
+      }).join("")
+    : "<p style='color:var(--muted);font-family:var(--serif);" +
+      "font-style:italic'>Empty hands. The Echoes fight for you.</p>";
   $("panel-actions").innerHTML = actionsHTML();
-  $("quick-actions").innerHTML = (G.turn === "you" && !G.busy && !G.over && !G.pending)
-    ? '<button class="btn" data-mode="remember" type="button"' + (!canRemember(y) ? " disabled" : "") + '>◈ Remember</button>' +
-      '<button class="btn violet" data-mode="forget" type="button"' + (y.memoryUsed || !totalEchoes() ? " disabled" : "") + '>✕ Forget</button>' +
-      '<button class="btn primary" data-end="1" type="button">End Turn</button>'
+  // Narrow screens get the same three decisions under the hand.
+  const quick = [
+    ["btn", "data-mode='remember'", !canRemember(y), "◈ Remember"],
+    ["btn violet", "data-mode='forget'",
+      y.memoryUsed || !totalEchoes(), "✕ Forget"],
+    ["btn primary", "data-end='1'", false, "End Turn"],
+  ];
+  $("quick-actions").innerHTML = myTurn
+    ? quick.map(([cls, attrs, off, label]) =>
+        "<button class='" + cls + "' " + attrs + " type='button'" +
+        (off ? " disabled" : "") + ">" + label + "</button>").join("")
     : "";
   $("reading").innerHTML = readingHTML();
   $("foe-echo-label").textContent = f.name + "'s Echoes";
