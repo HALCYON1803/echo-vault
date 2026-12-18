@@ -2075,7 +2075,7 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .forecast span{font-size:13px;padding:3px 14px;font-weight:800}
 .divider span{font-size:13px;font-weight:700}
 .side .turn-nums b{font-size:30px}
-.side .turn-line{font-size:23px;font-weight:700}
+.side .turn-line{font-size:20px;font-weight:700;line-height:1.15}
 .side .act b{font-size:15px;letter-spacing:.14em}
 .side .act span{font-size:11.5px}
 .side .act .price{font-size:12px;font-weight:800}
@@ -2086,6 +2086,20 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .cost{width:34px;height:34px;font-size:20px;font-weight:800}
 .echo h4{font-size:14.5px}
 .hand .card h3{font-size:15.5px}
+/* Structural recompose (overall critique, not tinkering):
+   the duel's biggest weakness is fragmentation — keeper,
+   next-play, eight Echoes, hand and a 276px sidebar all
+   compete, so no single focal object owns the thumbnail.
+   The Echo Layer IS the game, so it and the hand grow:
+   sidebar narrows to a decision rail, Echo/hand cards widen,
+   sidebar small print shrinks to pay the height back. */
+.table{grid-template-columns:minmax(0,1fr) 238px;gap:8px}
+.echo,.slot-empty{width:172px}
+.hand .card{width:172px}
+.side .panel{padding:8px 10px}
+.side .law-text,.side .intent{font-size:11px;line-height:1.42}
+.side .ledger{max-height:74px}
+.side .act{padding:7px 9px}
 </style>
 </head>
 <body>
