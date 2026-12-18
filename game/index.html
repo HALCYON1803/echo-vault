@@ -1723,6 +1723,33 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
     font-size:12px;
   }
 }
+/* ===== final14: painterly portraits =====
+   Brush-stroke overlays live inside the portrait symbols (warm
+   cheek light, hair strand strokes, cloth strokes, vignette).
+   CSS adds a warm key-light wash + canvas grain over every
+   portrait surface so faces read as painted, not flat vector,
+   at full size and at 768. No layout change. */
+.keeper-figure svg,
+.end-portrait .frame svg,
+.duelist.you .portrait svg,
+.pick .pick-art .face svg{
+  filter:saturate(1.28) contrast(1.1) brightness(1.04);
+}
+.end-portrait .frame::after,
+.duelist.you .portrait::after,
+.keeper-figure::before{
+  background:
+    radial-gradient(ellipse 70% 55% at 32% 26%,rgba(255,214,150,.28),transparent 60%),
+    linear-gradient(115deg,rgba(255,233,176,.16) 0%,transparent 42%,rgba(4,6,20,.38) 100%),
+    repeating-linear-gradient(97deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),
+    repeating-linear-gradient(7deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px);
+}
+.end-portrait.winner .frame::after{
+  background:
+    radial-gradient(ellipse 75% 60% at 34% 24%,rgba(255,224,160,.36),transparent 62%),
+    linear-gradient(115deg,rgba(255,233,176,.18) 0%,transparent 45%,rgba(4,6,20,.3) 100%),
+    repeating-linear-gradient(97deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);
+}
 </style>
 </head>
 <body>
@@ -1755,6 +1782,13 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
   <linearGradient id="gVioletDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d8ff"/><stop offset=".55" stop-color="#8a68d8"/><stop offset="1" stop-color="#2c1a66"/></linearGradient>
   <radialGradient id="gGlowWarm"><stop offset="0" stop-color="#ffd166" stop-opacity=".65"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
   <radialGradient id="gHaloV"><stop offset="0" stop-color="#b18cff" stop-opacity=".6"/><stop offset="1" stop-color="#b18cff" stop-opacity="0"/></radialGradient>
+  <!-- final14 painterly portrait gradients: warm key, cool shadow -->
+  <linearGradient id="gSkinWarm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d3a4"/><stop offset=".45" stop-color="#e0aa7e"/><stop offset="1" stop-color="#a9714c"/></linearGradient>
+  <linearGradient id="gSkinMother" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eec39c"/><stop offset=".5" stop-color="#c99a76"/><stop offset="1" stop-color="#8e5a42"/></linearGradient>
+  <linearGradient id="gHairSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efff"/><stop offset=".5" stop-color="#b9b0d4"/><stop offset="1" stop-color="#5c4f7e"/></linearGradient>
+  <linearGradient id="gHairDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4a72"/><stop offset=".55" stop-color="#141a2e"/><stop offset="1" stop-color="#05080f"/></linearGradient>
+  <radialGradient id="gCheekWarm"><stop offset="0" stop-color="#ff9d7a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9d7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gVignette"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
 </defs>
 
 <!-- The Archivist: hooded keeper of other people's memories -->
@@ -1844,6 +1878,24 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
   <g stroke="#04121e" stroke-width=".9" opacity=".45"><path d="M85 78 l-7 5 M86 86 l-8 5 M81 66 l-6 4"/></g>
   <g fill="#dffcfb"><circle cx="16" cy="24" r="1.4"/><circle cx="86" cy="32" r="1.2"/><circle cx="80" cy="70" r="1.2"/></g>
   <ellipse cx="51" cy="98" rx="36" ry="4.5" fill="#000" opacity=".5"/>
+  <!-- final14 painterly pass: brush planes, warm cheek light, grain -->
+  <g opacity=".9">
+    <path d="M36 22 Q44 15 52 16 Q43 22 40 34 Q36 30 36 22Z" fill="url(#gSkinWarm)" opacity=".55"/>
+    <ellipse cx="42" cy="48" rx="7" ry="5" fill="url(#gCheekWarm)"/>
+    <path d="M58 18 Q66 24 65 40 Q62 28 56 22Z" fill="#7c4f3a" opacity=".35"/>
+    <g stroke="#f6d3a4" stroke-width="1.6" stroke-linecap="round" opacity=".5" fill="none">
+      <path d="M38 28 q4 -3 8 -3 M39 52 q3 3 7 3 M30 60 q2 8 6 13"/></g>
+    <g stroke="#2c1a10" stroke-width="1.3" stroke-linecap="round" opacity=".32" fill="none">
+      <path d="M60 52 q3 3 6 2 M62 30 q3 5 2 10 M70 62 q-1 8 -5 13"/></g>
+    <g stroke="#8fe9e6" stroke-width="1" stroke-linecap="round" opacity=".4" fill="none">
+      <path d="M33 18 q-4 14 -2 30 M37 12 q-5 16 -4 34 M27 40 q0 16 5 28"/></g>
+    <g stroke="#05080f" stroke-width="1.2" stroke-linecap="round" opacity=".45" fill="none">
+      <path d="M68 16 q5 16 3 34 M72 34 q2 18 -3 34"/></g>
+    <g stroke="#1d5a7a" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none">
+      <path d="M18 88 q10 -8 20 -9 M66 80 q10 2 16 10"/></g>
+    <g stroke="#a9f2ef" stroke-width=".7" opacity=".28"><path d="M12 40 l7 4 M10 52 l8 4 M86 44 l-7 4 M88 58 l-8 4"/></g>
+    <rect width="100" height="100" fill="url(#gVignette)"/>
+  </g>
 </symbol>
 
 <!-- 48 card artworks. viewBox 160x90, drawn once, reused in hand / echo / codex. -->
@@ -2084,6 +2136,24 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
   <g stroke="#ffb3c6" stroke-width=".8" opacity=".32"><path d="M16 78 l7 5 M15 86 l8 5"/></g>
   <g stroke="#0e0518" stroke-width=".9" opacity=".4"><path d="M84 78 l-7 5 M85 86 l-8 5 M80 66 l-6 4"/></g>
   <ellipse cx="50" cy="98" rx="36" ry="4.5" fill="#000" opacity=".5"/>
+  <!-- final14 painterly pass: silver hair strokes, warm/cool face planes -->
+  <g opacity=".92">
+    <path d="M35 23 Q43 16 51 17 Q42 23 39 35 Q35 31 35 23Z" fill="url(#gSkinMother)" opacity=".55"/>
+    <ellipse cx="41" cy="48" rx="7" ry="5" fill="url(#gCheekWarm)" opacity=".8"/>
+    <path d="M57 19 Q65 25 64 41 Q61 29 55 23Z" fill="#5c3a2c" opacity=".35"/>
+    <g stroke="#f4efff" stroke-width="1.5" stroke-linecap="round" opacity=".65" fill="none">
+      <path d="M32 20 q-4 18 -1 38 M37 13 q-5 20 -3 42 M29 44 q1 16 6 28 M44 10 q-4 14 -4 28"/></g>
+    <g stroke="#5c4f7e" stroke-width="1.4" stroke-linecap="round" opacity=".55" fill="none">
+      <path d="M67 16 q5 20 2 42 M71 36 q2 20 -4 36 M61 12 q5 16 4 32"/></g>
+    <g stroke="#eec39c" stroke-width="1.5" stroke-linecap="round" opacity=".45" fill="none">
+      <path d="M38 29 q4 -3 8 -3 M38 53 q3 3 7 3"/></g>
+    <g stroke="#2c1a24" stroke-width="1.2" stroke-linecap="round" opacity=".3" fill="none">
+      <path d="M59 53 q3 3 6 2 M61 31 q3 5 2 10"/></g>
+    <g stroke="#7a3a5c" stroke-width="2" stroke-linecap="round" opacity=".5" fill="none">
+      <path d="M16 88 q10 -8 20 -9 M64 80 q11 2 17 10"/></g>
+    <g stroke="#ffb3c6" stroke-width=".7" opacity=".26"><path d="M11 42 l7 4 M9 54 l8 4 M86 46 l-7 4 M88 60 l-8 4"/></g>
+    <rect width="100" height="100" fill="url(#gVignette)"/>
+  </g>
 </symbol>
 <!-- The Vault Heart, wearing a keeper -->
 <symbol id="portrait-heartkeeper" viewBox="0 0 100 100">
