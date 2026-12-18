@@ -2100,6 +2100,49 @@ button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
 .side .law-text,.side .intent{font-size:11px;line-height:1.42}
 .side .ledger{max-height:74px}
 .side .act{padding:7px 9px}
+/* ===== final21: scene art, not icons on void =====
+   Overall critique: system/concept/focal now carry, but every
+   card art is a centred icon floating in dark empty band —
+   at thumbnail the 48 read as pictograms, not scenes, and the
+   codex reads as dense catalogue rather than a pictured vault.
+   Structural fix: each art band becomes a lit vault scene —
+   arched window glow, shelf silhouettes with jars left/right,
+   floor pool of light, dust motes — painted in layered CSS
+   behind the (unchanged, uncropped) artwork, which scales up
+   and casts shadow so subject sits IN the scene. Codex cards
+   get the same scene at smaller scale; suit colour washes the
+   arch so Blade/Mind/Veil rows read at 768. No layout/height
+   change: final18 overlap=0 stays load-bearing. */
+.card .art,.echo .art,.next-card .next-art{isolation:isolate}
+.card .art::before,.echo .art::before,.next-card .next-art::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 88% at 50% 38%,rgba(255,226,160,.34),transparent 68%),
+    radial-gradient(ellipse 90% 42% at 50% 112%,color-mix(in srgb,var(--suit,#5fe3e0) 42%,transparent),transparent 70%),
+    linear-gradient(90deg,rgba(3,6,18,.88) 0 9%,transparent 22% 78%,rgba(3,6,18,.88) 91% 100%),
+    repeating-linear-gradient(0deg,transparent 0 26px,rgba(140,170,240,.13) 26px 28px),
+    linear-gradient(180deg,rgba(70,100,190,.28),rgba(8,12,34,.12) 55%,rgba(3,5,16,.72))}
+.card .art::after,.echo .art::after{
+  background:
+    radial-gradient(circle 2px at 18% 30%,rgba(255,240,200,.9),transparent 60%),
+    radial-gradient(circle 1.6px at 82% 24%,rgba(255,240,200,.8),transparent 60%),
+    radial-gradient(circle 1.4px at 68% 62%,rgba(190,225,255,.75),transparent 60%),
+    radial-gradient(circle 1.8px at 30% 70%,rgba(190,225,255,.6),transparent 60%),
+    linear-gradient(180deg,transparent 62%,rgba(2,4,14,.55))}
+.card .art svg,.echo .art svg,.next-card .next-art svg{
+  z-index:1;transform:scale(1.08);
+  filter:saturate(1.28) contrast(1.1) drop-shadow(0 7px 9px rgba(0,0,0,.65))}
+.sheet .card .art svg{transform:scale(1.10)}
+.echo .art svg{transform:scale(1.06)}
+/* codex: catalogue reads as vault, suit rows tinted, depth band bold */
+.sheet{background:linear-gradient(180deg,#1b2c5e,#0d1738 60%,#0a122c)}
+.sheet .card{border-color:color-mix(in srgb,var(--suit) 65%,#ffd166)}
+.codex-intro{font-weight:700}
+.codex-depth .mini b{font-size:12.5px}
+.depth-box{background:linear-gradient(180deg,rgba(38,58,120,.85),rgba(16,26,60,.9));
+  border-color:rgba(255,209,102,.65);color:#e8edff}
+.depth-box h4{color:#ffd166}
+.mini{color:#dbe6ff}.mini small{color:#aebfe8}
 </style>
 </head>
 <body>
