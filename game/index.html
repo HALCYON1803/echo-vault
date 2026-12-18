@@ -1862,6 +1862,44 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
 .side .tool:hover{color:#eafffd;border-color:#ffd166}
 .side .mode-note{background:linear-gradient(180deg,#2c1a66,#140a38);border-color:#b18cff;color:#e8edff}
 .side .mode-note button{color:#ffd166}
+
+/* ===== final17: hand cards on the main vault ground =====
+   User call 21:20: try the hand without cream, like the main
+   board; keep the codex cream because 48 small cards on a dark
+   ground would be harder to read. Only .hand .card changes:
+   navy blue-vault body, light text, gold rim, art band and
+   55-56% art share untouched. .sheet (codex) cards stay cream. */
+.hand .card{
+  background:
+    radial-gradient(ellipse 110% 70% at 50% 0%,rgba(124,174,245,.38),transparent 72%),
+    linear-gradient(168deg,#27407c 0%,#16265a 48%,#0e1c44 100%);
+  border:2px solid #e8c476;color:#e8edff;
+  box-shadow:0 18px 36px rgba(0,0,0,.62),0 0 22px rgba(95,227,224,.28),
+    inset 0 1px 0 rgba(160,200,255,.45),inset 0 -16px 26px rgba(4,8,24,.5);
+}
+.hand .card::before{border-color:rgba(232,196,118,.4)}
+.hand .card .body{
+  background:repeating-linear-gradient(0deg,rgba(160,200,255,.035) 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse 120% 90% at 18% 0%,rgba(124,174,245,.22),transparent 58%);
+}
+.hand .card h3{color:#eafffd;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.hand .card p{color:#dbe6ff}
+.hand .card p b{color:#ffd166}
+.hand .card .cl{color:#5fe3e0}
+.hand .card .lf{color:#ff9db4}
+.hand .card .trait{color:#ffd166}
+.hand .card .echo-line{color:#9ff3ec;border-top-color:rgba(95,227,224,.5)}
+.hand .card .echo-line b{color:#5fe3e0}
+.hand .card .cadence-tag{background:rgba(255,209,102,.16);color:#ffd166;border-color:rgba(255,209,102,.65)}
+.hand .card .trait-tag{background:rgba(95,227,224,.12);color:#9ff3ec;border-color:rgba(95,227,224,.5)}
+.hand .card .trait-chip{color:#ffd166;background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.6)}
+.hand .card .meta-row .cadence-tag{background:rgba(255,209,102,.18);color:#ffd166;border-color:rgba(255,209,102,.7)}
+.hand .card .cadence-off{color:#8fa5d8}
+.hand .card .key-hint{background:rgba(10,20,52,.85);color:#9ff3ec;border-color:rgba(95,227,224,.55)}
+.hand .card.unaffordable{filter:saturate(.4) brightness(.68)}
+button.hand-card:hover:not(:disabled),.hand button.card:hover:not(:disabled){
+  border-color:#ffd166;box-shadow:0 24px 44px rgba(0,0,0,.66),0 0 30px rgba(255,209,102,.45),
+    inset 0 1px 0 rgba(160,200,255,.5)}
 </style>
 </head>
 <body>
