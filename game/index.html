@@ -1667,6 +1667,62 @@ body{background:linear-gradient(180deg,#141d42,#070b20 55%,#05060f)}
     height:74px;
   }
 }
+
+/* ===== final13: echo-layer banner fits whole, codex type up =====
+   The divider pill carried 14px type at .3em tracking, wider than
+   the board column, so "PAIRS" was clipped at the right edge.
+   Smaller type, tighter tracking, capped width: the full line —
+   memories, Fresh/Deep/Ancient, resonating pairs — stays inside
+   the frame at duel width and at 768. Codex names/effects grow
+   one step so the 48 pictured cards read at thumbnail scale,
+   art share unchanged. */
+.divider{
+  padding:1px 16px;
+}
+.divider span{
+  font-size:11.5px;
+  letter-spacing:.13em;
+  padding:3px 14px;
+  max-width:calc(100% - 24px);
+  text-align:center;
+  box-sizing:border-box;
+}
+.sheet .card .art{
+  height:86px;
+}
+.sheet .card .body{
+  height:76px;
+}
+.sheet .card h3{
+  font-size:12px;
+  line-height:1.1;
+}
+.sheet .card .codex-text{
+  font-size:11.8px;
+  line-height:1.2;
+  font-weight:650;
+}
+.sheet .card .echo-line{
+  font-size:11.2px;
+  line-height:1.18;
+  font-weight:700;
+}
+@media (max-width:900px){
+  .divider span{
+    font-size:10px;
+    letter-spacing:.08em;
+    padding:3px 10px;
+  }
+  .sheet .card h3{
+    font-size:13px;
+  }
+  .sheet .card .codex-text{
+    font-size:12.5px;
+  }
+  .sheet .card .echo-line{
+    font-size:12px;
+  }
+}
 </style>
 </head>
 <body>
