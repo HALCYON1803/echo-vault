@@ -3980,21 +3980,33 @@ function render(){
   $("divider-text").textContent = "· echo layer · " + totalEchoes() + " memories · Fresh " +
     tierCount("fresh") + " → Deep " + tierCount("deep") + " → Ancient " + tierCount("ancient") +
     " · " + linkedPairs() + " resonating pairs ·";
-  /* forecast: both branches of the memory decision, in numbers */
+  /* Forecast strip: the fork in one line, both branches priced.
+     A is what Remembering her best Echo costs you in Debt; B is what
+     she does to the layer if you let it stand. Same unit both sides. */
   const fc = $("forecast");
   if (fc){
-    const bestFoe = f.echoes.slice().sort((a,b) =>
-      AI.score(b.id, y, f, "echo") - AI.score(a.id, y, f, "echo"))[0];
-    const mem2 = G.over ? null : AI.bestMemoryAction(f, y);
-    fc.innerHTML = (bestFoe && !G.over)
-      ? "<span class='fc-a'>A · REMEMBER <b>" + CARD[bestFoe.id].name + "</b> — Debt " +
-        y.debt + " → " + (y.debt + 1) + (y.debt + 1 >= DEBT_LIMIT ? " <b>OVERLOAD</b>" : "") +
-        " · her past, your price</span><span class='fc-b'>B · LET IT STAND — " +
-        (mem2 ? "she <b>" + (mem2.kind === "forget" ? "FORGETS" : mem2.kind === "steal" ? "STEALS" : "REPLAYS") +
-          "</b> " + (mem2.echo.owner === "you" ? "your " : "her ") + "<b>" + CARD[mem2.echo.id].name + "</b>"
-          : "she keeps her past") + "</span>"
-      : "";
-    fc.style.display = fc.innerHTML ? "" : "none";
+    const best = [...f.echoes]
+      .sort((a, b) => AI.score(b.id, y, f, "echo") -
+                      AI.score(a.id, y, f, "echo"))[0];
+    const plan = G.over ? null : AI.bestMemoryAction(f, y);
+    const verb = { forget: "FORGETS", steal: "STEALS", replay: "REPLAYS" };
+    let html = "";
+    if (best && !G.over){
+      const after = y.debt + 1;
+      html =
+        "<span class='fc-a'>A · REMEMBER <b>" + CARD[best.id].name +
+        "</b> — Debt " + y.debt + " → " + after +
+        (after >= DEBT_LIMIT ? " <b>OVERLOAD</b>" : "") + "</span>" +
+        "<span class='fc-b'>B · LET IT STAND — " +
+        (plan
+          ? "she <b>" + verb[plan.kind] + "</b> " +
+            (plan.echo.owner === "you" ? "your " : "her ") +
+            "<b>" + CARD[plan.echo.id].name + "</b>"
+          : "she keeps her past") +
+        "</span>";
+    }
+    fc.innerHTML = html;
+    fc.style.display = html ? "" : "none";
   }
   const myTurn = G.turn === "you" && !G.busy && !G.over && !G.pending;
   $("you-hand").innerHTML = y.hand.map((c,i) => {
@@ -4011,25 +4023,34 @@ function render(){
     : "";
   $("reading").innerHTML = readingHTML();
   $("foe-echo-label").textContent = f.name + "'s Echoes";
-  const nextLaw = G.laws[(G.lawIndex + 1) % G.laws.length];
-  $("panel-law").innerHTML = "<h2>Shelf Law · rounds " + (G.lawIndex*3+1) + "–" + (G.lawIndex*3+3) + "</h2>" +
-    "<div class='law-name'>" + law().name + "</div><div class='law-text'>" + law().text + "</div>" +
-    "<div class='law-next'>Next: <b>" + nextLaw.name + "</b> · Keeper: <b>" +
-    KEEPERS[G.keeper].passiveName + "</b></div>";
+  // Sidebar data, top to bottom: law, intent, ledger. Each panel is
+  // a name, one sentence, and nothing else — the board carries detail.
+  const upcoming = G.laws[(G.lawIndex + 1) % G.laws.length];
+  const lawFrom = G.lawIndex * 3 + 1;
+  $("panel-law").innerHTML =
+    "<h2>Shelf Law · rounds " + lawFrom + "–" + (lawFrom + 2) + "</h2>" +
+    "<div class='law-name'>" + law().name + "</div>" +
+    "<div class='law-text'>" + law().text + "</div>" +
+    "<div class='law-next'>Next: <b>" + upcoming.name + "</b> · Keeper: " +
+    "<b>" + KEEPERS[G.keeper].passiveName + "</b></div>";
   $("intent-h").textContent = "Keeper intent";
   $("intent").innerHTML = intentHTML();
-  /* in-scene telegraph: the keeper's plan, spoken over their own hand */
-  const mem = G.over ? null : AI.bestMemoryAction(f, y);
-  $("intent-bubble").innerHTML = G.over ? "“The record is closed.”"
-    : mem && mem.kind !== "forget"
-      ? "“Your <b>" + CARD[mem.echo.id].name + "</b> — I will " +
-        (mem.kind === "steal" ? "take it" : "speak it again") + ".”"
-    : mem && mem.echo.owner === "you"
-      ? "“Your <b>" + CARD[mem.echo.id].name + "</b> comes off the record.”"
-    : mem ? "“Some of my own past has to go.”"
-    : "“Play something worth remembering.”";
-  $("ledger").innerHTML = G.log.slice(0,2).map(l =>
-    '<div class="log-line ' + l.kind + '">' + l.html + "</div>").join("");
+  // The same plan, spoken in-scene over her own hand.
+  const plan = G.over ? null : AI.bestMemoryAction(f, y);
+  const target = plan ? CARD[plan.echo.id].name : "";
+  $("intent-bubble").innerHTML =
+    G.over ? "“The record is closed.”"
+    : !plan ? "“Play something worth remembering.”"
+    : plan.kind === "steal" ? "“Your <b>" + target + "</b> — I will take it.”"
+    : plan.kind === "replay" ? "“Your <b>" + target + "</b> — I will speak it again.”"
+    : plan.echo.owner === "you"
+      ? "“Your <b>" + target + "</b> comes off the record.”"
+      : "“Some of my own past has to go.”";
+  // Ledger: only the latest two traced numbers stay on screen.
+  $("ledger").innerHTML = G.log.slice(0, 2)
+    .map(entry => "<div class='log-line " + entry.kind + "'>" +
+      entry.html + "</div>")
+    .join("");
   G.bornUid = null;
 }
 
