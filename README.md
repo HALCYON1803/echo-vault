@@ -41,3 +41,5 @@ themselves.
   she takes the memory move the intent panel names. The board, the
   forecast and the ledger all read from the same live state, so a
   number quoted in one place is the number everywhere.
+
+Built for the [make.fun bounty](https://make.fun/bounty/best-card-game-20261218-0000).
